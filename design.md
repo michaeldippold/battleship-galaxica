@@ -80,8 +80,9 @@ The owner named four things the game must do. They reduce to one clock and one d
 
 1. **Frantic.** Players shouting information other players need, pressing buttons on their own
    panel. *Combat.*
-2. **Fast talk.** A group decision, visible on everyone's screen, selectable by one person (usually
-   the captain), with a countdown. *An enemy captain demands an answer or the battle starts.*
+2. **Fast talk.** A group decision, visible on everyone's screen or only on the captain's (chosen
+   per scene, see *Audience is a dial* below), selectable by one person (usually the captain), with
+   a countdown. *An enemy captain demands an answer or the battle starts.*
 3. **Calm talk.** Docked at a station: missions to maybe take, upgrades to maybe buy, cargo to maybe
    carry. Done from each station, shown on the shared viewscreen. No countdown. **The reference is
    the WoW vendor run before a dungeon (owner):** everyone sits still for a minute because nothing
@@ -114,14 +115,25 @@ Every choice in the game is a **decision** with:
 
 | Situation | Owner | Audience | Fuse |
 |---|---|---|---|
-| Ultimatum | Command | Everyone | Yes |
-| Buy a hull or power upgrade while docked | Engineering (ruled, §11) | Everyone | No |
-| Take a mission | Command (ruled, §11) | Everyone | No |
+| Ultimatum | Command | Everyone, or Command alone; chosen per scene | Yes |
+| Buy a hull or power upgrade while docked | Engineering (ruled, §11) | Engineering alone by default | No |
+| Take a mission | Command (ruled, §11) | Everyone, or Command alone; chosen per scene | No |
 | Fire a torpedo | Tactical | Tactical | None; no deliberation |
 | Start a mutiny | Whoever pressed it | Nobody, until it resolves | Scene-dependent |
 
 This is Dispatch's script node (text, choices, timer, resolve) plus two fields: owner and audience.
 See §6.
+
+**Audience is a dial, and narrowing it is free asymmetry (owner, 2026-09-05).** "Everyone" is not
+the default; it is one setting. An ultimatum that appears only on the captain's screen is a
+perfect moment: everyone talking over one another while the captain tells them to shut up so he
+can read it. An upgrade menu only the engineer can see is more asymmetry to communicate, and it
+enriches the captain, who now has to ask what a quiet station is sitting on. **The pattern:
+capability is visible, options are hidden.** Command can see a list of what each station *can* do
+right now (Engineering can buy upgrades) but not the specific options (hull, shields, or the
+weapons trade-off), so the engineer has to explain which ones he wants and why, and it gets
+debated in voice. This is what makes the voice rule work: the game withholds the *detail* from
+the person who decides, and hands it to the person who has to be asked.
 
 **Spread the owners.** Every "all see, one decides" situation belongs to exactly one station. Prefer
 the station whose domain it is over the captain, so that the captain is not the only person who
@@ -162,12 +174,13 @@ surfaces.
 
 ### The viewscreen (shared, always or by circumstance)
 
-Faces, hails, ultimatums, the docking menu, the after-action review. **Truly shared (ruled):** the
-same thing on every station's screen, whether it is present all the time or only in certain
-circumstances is open. The decision's owner holds the only live controls. This is the surface for
-situations 2 and 3, and it is the one place the asymmetry deliberately relaxes so the crew has a
-common object to argue over. Putting something on it is still an action with an owner and a cost
-(pillar 7).
+Faces, hails, ultimatums, the docking menu, the after-action review. **Truly shared (ruled):**
+whatever is on it is the same on every station's screen; whether it is present all the time or
+only in certain circumstances is open. The decision's owner holds the only live controls. It is
+the one place the asymmetry deliberately relaxes so the crew has a common object to argue over.
+But not every decision goes on it: audience is a dial (§3), and a scene can keep the options on
+one station's console and put only the alien's face on the viewscreen. Putting something on it
+is still an action with an owner and a cost (pillar 7).
 
 ### The battlemap (running state)
 
@@ -176,8 +189,14 @@ Interactive: designate a contact, assign a salvo, watch the tracks curve out. Di
 different overlays of it; Tactical sees weapons solutions, Operations sees classification
 confidence, Command sees the helm and a summary.
 
-The interesting part is what DRADIS *does not* show: contacts outside range, unidentified blips,
-returns smeared by jamming, decoys. See §5.
+**DRADIS hides certainty, never objects (owner, 2026-09-05).** The game always knows what a
+contact is; the scope withholds the *meaning*, and the meaning is the content. An unidentified
+blip is on the scope, and naming it is Operations' job and the captain's question. A jammed
+return is on the scope, smeared, and someone has to say "I can't tell if that's one ship or
+three." A decoy is on the scope until someone proves it is not a ship. The only thing genuinely
+absent is what is outside sensor range. Fog of war here is never a thing removed from the screen;
+it is certainty removed, which is a thing to talk about. Stripping blips or jamming effects out
+"for clarity" would remove layers of communication for no reason. See §5.
 
 ---
 
@@ -424,7 +443,7 @@ attention is most contested. Artemis's screenless captain is the thing we leave 
 
 | | Running | Paused with a fuse | Paused |
 |---|---|---|---|
-| **Knows alone** | Heading, speed, jump readiness, what the ship is about to do | The decision's options (audience is everyone, but only Command can select) | The mission board; the road home |
+| **Knows alone** | Heading, speed, jump readiness, what the ship is about to do | The decision's options (audience is a dial: everyone, or Command alone; only Command can select either way) | The mission board; the road home; the list of what each station *can* do, never their options |
 | **Owns** | Course, evasion, the jump, the order to fire or hold | Ultimatums, hails' answers, whom we fight | Which missions we take, where we go next |
 | **Needs from others** | Where the enemy is (Ops), whether we can take a hit (Engineering), whether we can hurt it (Tactical) | One fact from each station that bears on the choice | What we can afford (Engineering), what we heard (Ops) |
 
