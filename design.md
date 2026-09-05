@@ -219,6 +219,15 @@ DRADIS persists for the length of a leg. The wreck you made, the mine you laid, 
 drifting, are there until the leg ends. The ship diagram persists for the length of the campaign.
 **The save is therefore two surfaces, not one:** the ship, and the local space of the current leg.
 
+**Returning to a place is a new leg with the same setting (ruled, owner 2026-09-05).** The wipe at
+the end of a leg is absolute. Two things make a return still feel like one: the base layer is
+authored content, so the same planet looks the same because the leg says so, not because anything
+persisted; and what the place remembers about you is *story state*, not DRADIS state. If the wreck
+you left matters, the campaign carries a flag and the return leg's script puts the wreck back as
+content, or has the locals mention it, or charges you for it. Places remember you the way
+Dispatch's Director remembers, through flags a script reads, never through the tactical surface
+surviving.
+
 **DRADIS hides certainty, never objects (owner, 2026-09-05).** This is about what the *crew*
 can collectively know; which station sees which overlay is the asymmetry and is a separate dial.
 The game always knows what a contact is; the scope withholds the *meaning*, and the meaning is

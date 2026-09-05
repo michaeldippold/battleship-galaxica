@@ -28,8 +28,20 @@
   initiatives. The Shadow makes you haul ass; the world makes you want to slow down.
 - Human ship is Voyager-like: no piloted small craft; the rest of the crew is abstracted.
 
+Late additions the same night, from the owner's bedtime read: audience is a dial (capability
+visible, options hidden); DRADIS hides certainty, never objects; DRADIS is a map of local space
+present in every clock state, the ship diagram's outward twin, with base-for-all plus per-station
+overlays; the save is two surfaces (ship for the campaign, local space for the leg); "not a map
+game" became "not a territory game"; returning to a place is a new leg with the same setting, and
+places remember you through story flags, never through the tactical surface surviving.
+
 Pinned by the owner: combat design (see `design.md` §5 for what it must satisfy).
 Sleeping on: the five universe questions in `design.md` §6.
+
+## Start of next session
+
+- [ ] Owner reads `design.md` §11 (Stations); they stopped there for the night. Fold in any quibbles.
+- [ ] Then pick one: story (the five universe questions) or combat specifics (the pinned list).
 
 ## Next conversations, in the order they unblock each other
 
