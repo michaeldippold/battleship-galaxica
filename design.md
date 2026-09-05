@@ -226,7 +226,9 @@ persisted; and what the place remembers about you is *story state*, not DRADIS s
 you left matters, the campaign carries a flag and the return leg's script puts the wreck back as
 content, or has the locals mention it, or charges you for it. Places remember you the way
 Dispatch's Director remembers, through flags a script reads, never through the tactical surface
-surviving.
+surviving. The owner's example, extreme and correct: **that system remembers that you blew up
+one of their planets.** This is a story vector, not just a save rule; the campaign's consequences
+can live in the places you pass through and wait for you to come back.
 
 **DRADIS hides certainty, never objects (owner, 2026-09-05).** This is about what the *crew*
 can collectively know; which station sees which overlay is the asymmetry and is a separate dial.
