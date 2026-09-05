@@ -1,8 +1,9 @@
 # Battleship Galaxica — Design
 
-> **Status: first pass, 2026-09-05. Docs only, no code.** One evening of design. Lines marked **ruled** are the owner's decisions; everything else is an argument to be had. `todo.md` carries the consolidated ruled list. When a
-> is. Everything here is an argument to be had, not a ruling, unless a line says **ruled**. When a
-> later session supersedes something, mark it and keep the reasoning; do not delete it.
+> **Status: first pass, 2026-09-05. Docs only, no code.** One evening of design. Lines marked
+> **ruled** are the owner's decisions; everything else is an argument to be had. `todo.md` carries
+> the consolidated ruled list. When a later session supersedes something, mark it and keep the
+> reasoning; do not delete it.
 
 ---
 
@@ -11,9 +12,9 @@
 **One human ship, crewed by real people at real stations, against an alien galaxy, in real time.**
 
 Four stations on the bridge. Four friends open a browser each, join a private table by invite
-code, and take one; fewer friends combine seats, more split them. The core is live combat where no station can see the whole picture and the crew has
-to talk. Around the combat is a campaign: a long road home, with hails, ultimatums, docking, and
-choices that cost lives and stay costed.
+code, and take one; fewer friends combine seats, more split them. The core is live combat where no
+station can see the whole picture and the crew has to talk. Around the combat is a campaign: a long
+road home, with hails, ultimatums, docking, and choices that cost lives and stay costed.
 
 **The scope anchor (ruled by the owner).** The original idea is *Battlestar Galactica crossed with
 Artemis, or at least the combat is.* Both halves are real-time combat. Anything that makes the
