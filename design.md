@@ -1,0 +1,504 @@
+# Battleship Galaxica — Design
+
+> **Status: first pass, 2026-09-05. Docs only, no code.** One evening of design. Lines marked **ruled** are the owner's decisions; everything else is an argument to be had. `todo.md` carries the consolidated ruled list. When a
+> is. Everything here is an argument to be had, not a ruling, unless a line says **ruled**. When a
+> later session supersedes something, mark it and keep the reasoning; do not delete it.
+
+---
+
+## 1. What this game is
+
+**One human ship, crewed by real people at real stations, against an alien galaxy, in real time.**
+
+Four stations on the bridge. Four friends open a browser each, join a private table by invite
+code, and take one; fewer friends combine seats, more split them. The core is live combat where no station can see the whole picture and the crew has
+to talk. Around the combat is a campaign: a long road home, with hails, ultimatums, docking, and
+choices that cost lives and stay costed.
+
+**The scope anchor (ruled by the owner).** The original idea is *Battlestar Galactica crossed with
+Artemis, or at least the combat is.* Both halves are real-time combat. Anything that makes the
+battle less live, less watched, or less dependent on humans reacting in the moment is drift, and
+the docs should say so when it happens.
+
+### What we take from each inspiration
+
+| Source | What we take | What we leave |
+|---|---|---|
+| **Artemis: Spaceship Bridge Simulator** | One ship, one station per screen, the captain has to synthesize by talking, fights of 20–40 minutes, an authoritative sim and thin clients | The screenless captain; the drop-in convention-play identity |
+| **Captain Sonar** | The enemy is hidden and must be *inferred*; your own actions leak information; every action costs a different teammate something; roles combine at low player counts | Player-versus-player. There is no PvP, ever |
+| **Battlestar Galactica** | Real-time combat as the spine; DRADIS; the fleet under pursuit; decisions that kill people and stay decided; mutiny as a thing crews do | The last-humans-alive premise (optional, not required) |
+| **Star Trek: Voyager** | Stranded far from home; a long road with worlds along it; a Starfleet-parody frame that leaves room for diplomacy | Reset-button episodes |
+| **Deep Space Nine** | Moral grey; consequences that accumulate; the darker tone | (the owner has not seen it; this is osmosis, and that is fine) |
+
+---
+
+## 2. Pillars
+
+1. **Humans at stations, and only humans.** The intended experience is four browsers, four people.
+   Two people with two windows each, or one maniac with four, are supported configurations of the
+   same thing. **The owner never writes bots.** A bot cannot see a screen the way a human can, and
+   seeing a screen is the game.
+2. **Asymmetric information is load-bearing.** No station can complete the combat loop alone. The
+   server sends each station only its slice, so the asymmetry is enforced in code, not by convention.
+   **Voice is assumed and never integrated (ruled).** The crew is on Discord; the game does not
+   carry voice and does not try to. *The voice test:* remove the ability of the players to speak
+   to one another and the concepts where communication matters must break. If such a concept
+   survives without voice, it was not designed to the intent. **Caveat (owner):** not every
+   situation has to break; a vendor run does not. But in as many situations as possible,
+   *communication forced by asymmetry* is the goal. **The locked rule that follows:** every
+   station's slice has to contain something another station needs and cannot get any other way.
+   Each station is therefore designed as two lists: what it knows that nobody else does, and who
+   needs it (§11). A consequence of voice being out of band: the enemy can never literally hear
+   the captain. Captain Sonar's leak has to be rebuilt from in-game actions (§5).
+3. **Combat is live.** A tick loop that consumes station inputs as they arrive. Nothing is
+   pre-resolved. The game only ever knows half, what the player does, and it learns that half at the
+   moment it happens.
+4. **The ship is the persistent object, not the game.** A ship diagram that every system writes to
+   and every station sees part of. It is the war table. It is *not* the only surface; see §4.
+5. **Stakes are lives, and they stay spent.** A choice that kills people leaves a mark on the ship.
+   Grief is authored, never rolled (borrowed from Dispatch, see §6).
+6. **Chase "more expensive than it should look."** The browser's ceiling is far higher than
+   assumed; the sibling projects proved it twice. When a feature is dismissed as impossible in the
+   browser, name the assumption and spike it.
+7. **Every action costs a specific teammate something (ruled, owner 2026-09-05).** Captain Sonar's
+   rule, promoted to law. Scarcity and opportunity cost are the game's economy: a button that is
+   free to press is a button that should not exist. "Press all the buttons and see what happens"
+   must lead to failure. The cost lands on a *named* station, not on a global pool, so that the
+   person who pays can be asked before it is spent, which is the voice test applied to every
+   control. Shared surfaces are exempt from asymmetry but not from cost: the viewscreen everyone
+   can see is truly shared, and what gets put on it is still somebody's decision with somebody's
+   price (§4).
+
+---
+
+## 3. The four situations, and the model that holds them
+
+The owner named four things the game must do. They reduce to one clock and one decision primitive.
+
+### The four situations
+
+1. **Frantic.** Players shouting information other players need, pressing buttons on their own
+   panel. *Combat.*
+2. **Fast talk.** A group decision, visible on everyone's screen, selectable by one person (usually
+   the captain), with a countdown. *An enemy captain demands an answer or the battle starts.*
+3. **Calm talk.** Docked at a station: missions to maybe take, upgrades to maybe buy, cargo to maybe
+   carry. Done from each station, shown on the shared viewscreen. No countdown. **The reference is
+   the WoW vendor run before a dungeon (owner):** everyone sits still for a minute because nothing
+   punishes downtime, sells trash, buys water, and talks on Discord. It is a breather with a few
+   choices in it, not a management layer.
+4. **Initiative.** One player presses a button on their own and something starts. *A mutiny.*
+   Possibly discussed in secret over voice; the game does not need to know. **Ruled:** initiatives
+   are player-initiated actions, each with its own written rules and its own asymmetry. They are
+   never hidden roles.
+
+### The clock has three states
+
+| State | The world | Example | Inputs accepted |
+|---|---|---|---|
+| **Running** | Moves whether you act or not | Combat, transit, a boarding action | Station actions |
+| **Paused with a fuse** | Holds still; a countdown burns; expiry is a scripted consequence | Ultimatum, a hail that demands an answer, a reactor about to go | Decisions, and whatever initiatives the scene allows |
+| **Paused** | Waits indefinitely | Docked, a story scene, the after-action review | Decisions, initiatives |
+
+Mode changes are events. A fuse expiring is one of them, and "the battle starts" is a transition
+from paused-with-fuse to running.
+
+### The decision primitive
+
+Every choice in the game is a **decision** with:
+
+- an **owner** — the one station that can select it,
+- an **audience** — who sees it (everyone, some stations, or only the owner),
+- **options**,
+- a **fuse** — none, or a countdown with an authored consequence on expiry.
+
+| Situation | Owner | Audience | Fuse |
+|---|---|---|---|
+| Ultimatum | Command | Everyone | Yes |
+| Buy a hull or power upgrade while docked | Engineering (ruled, §11) | Everyone | No |
+| Take a mission | Command (ruled, §11) | Everyone | No |
+| Fire a torpedo | Tactical | Tactical | None; no deliberation |
+| Start a mutiny | Whoever pressed it | Nobody, until it resolves | Scene-dependent |
+
+This is Dispatch's script node (text, choices, timer, resolve) plus two fields: owner and audience.
+See §6.
+
+**Spread the owners.** Every "all see, one decides" situation belongs to exactly one station. Prefer
+the station whose domain it is over the captain, so that the captain is not the only person who
+ever chooses anything. The captain owns the choices that are about the ship's *course* — who we
+are, where we go, whom we fight. Engineering owns what we are made of. Operations owns how we say
+what Command decided to say. Ownership is exclusive: no other station can do it (§11).
+
+### Initiatives need no interrupt rules
+
+The sim is a live loop that accepts inputs at any tick. An initiative is a decision whose owner is
+the initiator and whose audience is nobody until it resolves. The only rule each clock state needs
+is **which inputs it accepts**: mutiny is legal while docked; firing torpedoes is not. Once an
+initiative resolves it is open information. **The game never assigns hidden roles** (see §9).
+
+---
+
+## 4. The three surfaces
+
+Every station is a full-screen console: one browser window, one job. Three kinds of surface appear
+on those consoles, in different proportions per station.
+
+### The ship diagram (always present)
+
+An SVG deck plan of the human ship. Layers: hull outline, compartments, systems as nodes, crew and
+repair teams as tokens, damage, fire, atmosphere, power flow, and whatever a scene adds. **Every
+station sees the outline; each station sees only a few layers.** That is the asymmetry made visible.
+
+It is the war table and the save file made legible: battle damage marks it, casualties mark it,
+refugees you took aboard live in a compartment on it, the reactor you overclocked to escape is a
+scorched region on it, and a moral choice in a story scene can permanently change what a
+compartment is.
+
+Multiple hull outlines are cheap once the layer model exists. Enemy outlines appear on Operations
+as they are scanned, filled in compartment by compartment.
+
+**Guard:** the diagram is the persistent object, not the whole game. It must not eat the other two
+surfaces.
+
+### The viewscreen (shared, always or by circumstance)
+
+Faces, hails, ultimatums, the docking menu, the after-action review. **Truly shared (ruled):** the
+same thing on every station's screen, whether it is present all the time or only in certain
+circumstances is open. The decision's owner holds the only live controls. This is the surface for
+situations 2 and 3, and it is the one place the asymmetry deliberately relaxes so the crew has a
+common object to argue over. Putting something on it is still an action with an owner and a cost
+(pillar 7).
+
+### The battlemap (running state)
+
+DRADIS. A scope with contacts, bearings, IFF, missile tracks, sensor arcs, jamming, and ghosts.
+Interactive: designate a contact, assign a salvo, watch the tracks curve out. Different stations see
+different overlays of it; Tactical sees weapons solutions, Operations sees classification
+confidence, Command sees the helm and a summary.
+
+The interesting part is what DRADIS *does not* show: contacts outside range, unidentified blips,
+returns smeared by jamming, decoys. See §5.
+
+---
+
+## 5. Combat
+
+**The loop: detect → classify → localize → engage → survive the reply.** Every step is owned by
+a station, no station owns them all, and no station can complete the loop alone.
+
+**The enemy leaks.** Captain Sonar works because a human captain leaks information out loud.
+Against a bot the leaks have to be designed in: firing reveals a bearing; maneuvering reveals drift
+on passive sensors; jumping in leaves a signature; hailing reveals intent; taking damage changes the
+return. The enemy is hidden but honest — everything it does tells you something, and the crew's job
+is to assemble the picture faster than it assembles theirs.
+
+**Combat is the bet-cashing surface.** Everything bought, chosen, or sacrificed elsewhere pays off
+or fails here. This is the guard against the docked mode becoming the game (§9).
+
+**Exits from combat (ruled in principle, owner 2026-09-05).** Destroying the enemy is one exit
+among several: talk, run (the jump), surrender, and the enemy uses the same exits. A plea for a
+cease-fire mid-battle is an initiative owned by Operations that, if the enemy accepts, moves the
+clock from running to paused-with-a-fuse, the ultimatum in reverse. Because every opponent is
+game-controlled, its willingness is scripted: per faction, per damage state, per story flag. The
+crew learns which aliens talk and which do not, and that knowledge is campaign progress.
+
+If pleading sometimes works, crews will try it every fight. Pillar 7 answers this: opening a
+channel costs a specific teammate something. It might hold fire (Tactical loses a window), light
+up the ship (Operations gives up a leak), or need power (Engineering pays). Which cost is a
+combat-design question, not settled here; that there is one is law.
+
+**Pinned (owner, 2026-09-05).** Combat design is deliberately set aside for now. What it must
+satisfy when picked up: asymmetries for every station, all happening in real time; the captain is
+the designated decision maker, sometimes enforced by the interface and sometimes a "guys listen to
+me please, I'm the captain" thing; many parts of the game may *feel* turn-based, but combat must be
+lively. Not yet designed: the enemy roster, damage model, weapons, power and heat, small craft as
+abstracted tokens.
+
+---
+
+## 6. The campaign
+
+A long road with worlds along it, structured like a Choose Your Own Adventure between battles.
+Arriving at a world is an orbit-and-do-things scene, typically in a paused clock state (which
+state is open question 7). *(Assumption flagged
+by Claude, not ruled: "never leaving the ship" may be a leftover from the board game attempt. An
+away team reporting in by radio, with the bridge deciding, fits the framing device and is cheap.)*
+
+### Borrowed from Dispatch's scripting and Director
+
+Dispatch has a small narrative engine that transfers almost whole:
+
+- **A script is one character and a conversation tree.** Nodes carry text, choices, auto-continue,
+  hidden timers, side effects, and a resolve. Any destination can be a rule list that routes on live
+  sim state.
+- **The Director polls triggers.** Scripts declare when they fire; the Director registers them and
+  emits sim events scripts can hook.
+- **Spine versus filler.** Spine characters are protected from the sim and only the script decides
+  their fate, so a death feels *caused by the player*. Filler is exposed to a single weighted roll.
+  If you want a death to wreck someone, you write it; you do not roll it.
+- **The sign-off is the score.** Every resolution ends with a character telling the crew how they
+  did. There is no scoreboard.
+- **Screenplay first.** Write beats in prose, mark hooks in plain language, translate afterward.
+
+### What this game adds to it
+
+- **Owner and audience on a choice** (§3). A hail can be heard by Operations, its options seen by
+  everyone, and answered by Command.
+- **Combat outcomes as triggers.** "The enemy cruiser survived" is a trigger the way "district
+  fell" is in Dispatch.
+- **Scripts can write to the ship diagram.** A story consequence becomes a mark on the hull.
+
+### What a campaign is, mechanically (ruled, owner 2026-09-05)
+
+A campaign is a sequence of **legs**. A leg is: transit, then an arrival (a world, a station, an
+encounter, or nothing), then zero or more scenes in a paused clock state, then possibly combat,
+then the next leg. The ship diagram is the save file; whatever the leg did to the ship is still
+there next session. Sessions are a few legs long. A campaign is many sessions.
+
+### Campaign shapes, and what each does to the enemy-scale question
+
+Enemy scale (open question 4) sat unanswered because it is not a combat question, it is a
+universe question. Four shapes were weighed, with what each implies:
+
+| Shape | Source | What a leg is | What the enemy is |
+|---|---|---|---|
+| **The Chase** | Galactica | Another jump ahead of the same pursuer; pressure is distance versus their gain on you | One faction, mostly one hunter at a time, fleets only at set pieces. Fights are duels against a familiar enemy that escalates |
+| **The Road** | Voyager | A corridor of alien territories, each a chapter with its own people, rules, and grudges | Whoever lives here. **Enemy scale becomes a faction trait, not a global rule:** one people fight in swarms of leaky little ships, another in one silent battleship |
+| **The Station** | Deep Space Nine | You stay put; politics comes to you | Everyone, by turns. Named to be rejected: it is not a road home and the ship is not the persistent object of a place |
+| **The Road with a Shadow** | Voyager plus Galactica | The Road, with one pursuer as the recurring spine antagonist who shows up in other people's territory | Locals vary by faction; the pursuer is always a duel, always hidden, and the crew comes to know its leaks personally |
+
+**Ruled (owner, 2026-09-05): the Road with a Shadow.** The owner had arrived at it independently.
+It dissolves the enemy-scale question rather than answering it: scale is something you learn about
+each alien people, and learning it is campaign progress. It gives the campaign a spine antagonist
+for the authored grief (Dispatch's spine) while the locals supply the filler encounters (Dispatch's
+filler). And it lets the same combat engine express two very different fights, the swarm you must
+classify fast and the duel you must infer slowly, without two combat engines.
+
+**The shape of the serial (owner).** Think Star Trek or Stargate SG-1 and Atlantis: a serialized
+story with peaks and troughs in focus, and monster-of-the-week episodes that are simply a leg or a
+few legs, authored. **The central tension of the campaign:** the Shadow is something truly
+terrifying, so the crew is motivated to haul ass; the world is built to make them want to slow
+down. Every leg is a small argument between those two.
+
+**What you can do is derived from where you are and who else is there (owner).** Generally
+speaking, the verbs available on a leg come from the arrival: this station sells these things,
+this people will talk about these subjects, this nebula lets you hide. The exceptions are the
+initiatives (§3), which travel with the crew and are available wherever their own rules say. This
+is the rule that keeps the campaign authorable: a leg is content, and content declares its verbs.
+
+### Questions the universe has to answer that the game cares about (owner-led)
+
+The story is the owner's. These are the structural facts the game needs from it, not proposals.
+*(The owner is sleeping on these as of 2026-09-05; answers to follow.)*
+
+1. **Why one human ship?** Last of its kind, cut off, exiled, or just far from a fleet that exists.
+   This decides whether "home" is a place, a people, or a lie.
+2. **What is home, and does the crew know where it is?** A destination gives the campaign a
+   direction and a distance readout. An unknown one gives it a search.
+3. **Why is everyone else alien?** Whether humans are new here, forgotten here, or hunted here
+   colors every hail.
+4. **What does the pursuer want**, if there is one? Revenge, cargo, the ship itself, a person
+   aboard. This is the mutiny's fuel and the ultimatum's leverage.
+5. **What can the crew never take back?** The DS9 answer. The one or two kinds of choice the
+   campaign is built to make the crew regret and defend.
+
+---
+
+## 7. Multiplayer model
+
+- **The table.** Someone visits the site and creates a table. It has an unguessable invite code.
+  There are no open lobbies, no matchmaking, no discovery, no PvP. **The table is the trust
+  boundary:** anyone at your table was invited by you. There is no reporting system because there
+  is no stranger.
+- **Four required stations, more optional.** Command, Tactical, Operations, Engineering (ruled,
+  §11). Roles combine at lower counts the way Captain Sonar's do, and split at higher ones.
+- **A game-control API, exposed to the browser.** It offers exactly what a station's screen shows
+  and exactly what a station can do, nothing more. A bot at Tactical knows what a human at
+  Tactical knows. Mods and bots are welcome in your own private instance; the owner will never
+  write one.
+- **Abuse** reduces to resource abuse because cheating harms nobody: unguessable codes, a cap on
+  tables per creator, idle expiry, rate limits.
+
+---
+
+## 8. Technical ceiling
+
+**Browser-native, all the way down (ruled).** HTML, CSS, JS, plus any libraries, build tools, or
+backends that earn their place. No Godot or Unity compiled to the browser. The reason is that the
+agent must be able to build, test, and deploy all of it. A real backend is allowed; this one
+probably does not live on GitHub Pages.
+
+**The sim is a pure module that ticks live.** The tick function takes the current state and the
+inputs that arrived since last tick and returns the next state. It touches no DOM, no network, no
+wall clock; something outside it runs the clock. This is Artemis's architecture: an authoritative
+loop fed by station inputs.
+
+**Reproducible, never pre-computed.** All randomness comes from the seed, so the same seed and the
+same recorded inputs at the same ticks reach the same state. This is *not* Idle Civ's pre-run
+battle; nothing is resolved ahead of the humans. What it buys: a bug at minute twelve of a fight can
+be replayed instead of guessed at, and a recorded session is an after-action replay from any
+station's point of view, or from the god view the crew never had.
+
+**Testing.** Two layers. *Scripted crews:* seed 41, at tick 120 Tactical designates contact 3, at
+tick 140 Engineering diverts power to shields; assert on each station's slice at each moment. Runs
+in Node in milliseconds and is where the asymmetry rules are pinned as failing tests. *Real
+browsers:* four windows join a table and the agent clicks the actual buttons. The asymmetry becomes
+a mechanical invariant: "Tactical's slice never contains the enemy's true position while Operations
+has not localized it."
+
+**Hosting is deferred.** Because the sim is pure, it can run on a server or in the host's browser
+tab with the other three connecting over WebRTC and a tiny signaling service (Artemis's own model:
+one copy is the server). A hosted server buys persistence across sessions. Decide with eyes on a
+spike.
+
+**What the browser does that people assume it does not** (the ceiling, not proposals): phones and
+tablets join by code and become stations; WebSockets or WebRTC for real-time play; three.js with
+post-processing, or WebGPU; Web Audio synthesis, spatialized per station; a backend for persistent
+campaigns; language models voicing NPC captains; CSS alone for animated consoles that scale from
+phone to wall display. *(WebRTC voice and Web Speech recognition are possible and ruled out as
+load-bearing; Discord exists for a reason. See pillar 2.)*
+
+---
+
+## 9. What this game is not (drift vectors)
+
+Named now so they can be spotted later.
+
+- **Not a management game.** If missions, upgrades and cargo become the fun and combat becomes the
+  tax you pay to get back to the station, that is a trading sim. Guard: everything bought while
+  docked is a bet cashed in during the next battle.
+- **Not a social deduction game.** Mutiny plus secrecy plus hidden agendas is *Battlestar
+  Galactica: The Board Game*, an excellent and different game. Guard: initiatives are open
+  information once resolved, and the game never assigns hidden roles. Secrecy belongs to players
+  talking, never to the rules.
+- **Not a pre-resolved battle.** See §8.
+- **Not PvP.** Ever.
+- **Not a map game.** The sibling projects found their identity in a map; this one's persistent
+  object is the ship. If a sector map appears, it is a campaign surface, not the game.
+
+---
+
+## 10. Open questions
+
+1. ~~**The four required stations.**~~ **Answered 2026-09-05:** Command, Tactical, Operations,
+   Engineering, ruled in §11 with the three bets settled. The constraint that produced them stands:
+   each must have a job in all three clock states, or Artemis's known failure (Comms bored in
+   combat, Weapons bored in a hail) returns with no bots to cover it.
+2. ~~**Where the players sit.**~~ **Answered 2026-09-05:** online, on Discord. Voice is assumed and
+   out of band, never a game system. Same-room play works for free. See pillar 2 and the voice test.
+3. ~~**Scale of the human ship.**~~ **Answered 2026-09-05:** Voyager-like. No human-piloted small
+   craft; if shuttles or drones exist they are abstracted tokens launched from a station, never a
+   Flight seat. **You are the bridge crew.** The ship carries many more people, all abstracted:
+   repair teams, damage control parties, marines, the doctor, refugees. They appear as tokens and
+   numbers on the ship diagram, never as humans at stations.
+4. ~~**Enemy scale.**~~ **Answered 2026-09-05** by the campaign shape (§6): scale is a faction
+   trait, not a global rule. Locals vary; the Shadow is always a duel.
+5. **Campaign persistence.** Partly answered by the leg model (§6): the ship diagram is the save
+   file and persists across sessions. Still open: whether a campaign is bound to one crew, and
+   whether drop-in at a seat is allowed mid-campaign.
+6. **Do worlds ever involve leaving the ship?** Flagged in §6.
+7. **Which clock state is diplomacy?** Paused with a fuse feels right for ultimatums; paused for
+   negotiation. Could all be running. Not ruled.
+8. **Story.** Separate ideation, owner-led. The game docs assume: one human ship, everyone else is
+   alien, a Starfleet-parody frame, a road home with a Shadow behind. The five structural questions
+   the game needs answered are in §6; the owner is sleeping on them.
+
+---
+
+## 11. Stations
+
+*(Proposed by Claude and **ruled by the owner the same day, 2026-09-05**; the three bets it rested
+on are settled at the end of this section. Built with the two-list tool: what does this station
+know that nobody else does, and who needs it. A station whose lists are short in some clock state
+is the boredom problem showing up early. The per-cell contents of the tables are still
+proposals; the four seats and their merges are ruled.)*
+
+**Four required stations, each merging two Artemis roles so that everyone has a physical job in
+combat and a decision to own outside it.**
+
+### Command (captain and helm)
+
+The captain flies the ship. Merging helm into command is the deliberate move: it gives the person
+who decides a pair of hands in combat, and it means the crew's navigator is also the person whose
+attention is most contested. Artemis's screenless captain is the thing we leave (§1).
+
+| | Running | Paused with a fuse | Paused |
+|---|---|---|---|
+| **Knows alone** | Heading, speed, jump readiness, what the ship is about to do | The decision's options (audience is everyone, but only Command can select) | The mission board; the road home |
+| **Owns** | Course, evasion, the jump, the order to fire or hold | Ultimatums, hails' answers, whom we fight | Which missions we take, where we go next |
+| **Needs from others** | Where the enemy is (Ops), whether we can take a hit (Engineering), whether we can hurt it (Tactical) | One fact from each station that bears on the choice | What we can afford (Engineering), what we heard (Ops) |
+
+### Tactical (weapons and the firing side of DRADIS)
+
+| | Running | Paused with a fuse | Paused |
+|---|---|---|---|
+| **Knows alone** | Weapon status, firing solutions, ammunition, what a salvo will and will not reach | Whether we would win the fight the fuse is threatening | The magazine and what a restock costs |
+| **Owns** | Designating targets, launching, point defense | The readiness report | Restocking, weapon upgrades (exclusively; Engineering owns hull and power upgrades) |
+| **Needs from others** | A localized target (Ops), power to the tubes (Engineering), the order (Command) | The enemy's true strength (Ops) | Money (Command) |
+
+### Operations (sensors and comms)
+
+The listening station. It finds things, names things, and talks to things. Merging sensors and
+comms is what keeps this seat busy in every clock state: in combat it is the crew's eyes, in a hail
+it is the crew's ears, and while docked it is the crew's contacts.
+
+| | Running | Paused with a fuse | Paused |
+|---|---|---|---|
+| **Knows alone** | Contacts, bearings, classification confidence, the enemy's leaks (§5), intercepted chatter | What the alien is *actually* doing while it talks (charging weapons, moving ships), the tone behind the words | Who is at this station, rumors, cargo requests, what a contact wants |
+| **Owns** | Active versus passive sensing, jamming, decoys, localizing a contact | The hail itself: what we say and how; Command decides *what*, Operations decides *how* | Trade, contacts, information buys |
+| **Needs from others** | Power for active sensors (Engineering), a heading that opens an arc (Command) | The answer (Command) | The budget (Command) |
+
+### Engineering (power, heat, damage control, and the guts of the ship diagram)
+
+| | Running | Paused with a fuse | Paused |
+|---|---|---|---|
+| **Knows alone** | What is broken, what is about to fail, how much power there is, where the repair teams are, fire and atmosphere on the diagram | Whether we can run, whether we can take the hit, what a jump would cost right now | The repair and upgrade menu; what the hull can bear |
+| **Owns** | Power allocation, coolant, repair team dispatch, sealing compartments | The damage and readiness report | Repairs, upgrades, what the ship *becomes* |
+| **Needs from others** | Warning of incoming (Ops, Tactical), priorities (Command) | The decision (Command) | The money and the mission that decides what to buy for (Command) |
+
+### How the four hold up
+
+- **Running:** all four have hands on controls and each holds a fact the others cannot get.
+- **Paused with a fuse:** Command holds the only live controls, and each of the other three holds
+  exactly one fact that bears on the choice: can we win it, can we survive it, is the alien lying.
+  The countdown makes the crew say those three facts fast. This is the voice test passing on
+  purpose.
+- **Paused:** each station owns a menu. Voice is not load-bearing here, by the owner's caveat, and
+  that is fine; this is the vendor run.
+
+### Optional stations (split out, never required)
+
+When a fifth or sixth human is present a required station splits, so nothing new has to exist:
+
+- **Comms** splits from Operations, taking hails, intercepts, and trade.
+- **Damage Control** splits from Engineering, taking repair teams, fire, and atmosphere.
+- **Quartermaster** (new, proposed) takes the abstracted crew: casualties, morale, refugees, the
+  doctor, the marines. This is where "a lot more people on the ship" gets a seat when there is one,
+  and where boarding actions and the mutiny live.
+
+With fewer than four humans, stations combine the way Captain Sonar's do: one person takes two
+screens. The single-human, four-window configuration is Command plus everything, and it is the
+owner's testing configuration as much as anyone's.
+
+### The three bets, and how they were settled (owner, 2026-09-05)
+
+- **Helm merges into Command. Ruled.** The owner started from a screen-only captain and talked
+  themselves into this. A side benefit: every station is a screen, so the one-human-four-windows
+  and two-humans-two-windows configurations are uniform; nobody holds a seat with nothing on it.
+  If a captain who is flying cannot also think, helm splits back out as an optional station.
+- **Operations stays merged, and talking is a real path through combat. Ruled.** Blowing things
+  up is not the only way to win a fight. A desperate plea for a cease-fire should sometimes work,
+  even early in a battle, and because every opponent is game-controlled that willingness can be
+  scripted per enemy, per faction, per story state. See §5, *Exits from combat*.
+- **Docked decisions are spread out, and ownership is exclusive. Ruled.** If one person can do
+  everything while docked, everyone else goes AFK. So each docked decision belongs to one station
+  and no other station can do it. **If the engineer forgets to do something, they catch shit for
+  it, and nobody else had the opportunity.** Skew the spread toward stations that feel less filled
+  out. This is Captain Sonar's rule (every action costs a specific teammate) applied to downtime.
+
+  Two consequences, proposed by Claude:
+  - **Only the owner sees their own checklist.** A shared "all stations ready" readout would
+    remove the forgetting, and the forgetting is the point. The others find out when it bites,
+    in the next fight, which is where every docked choice cashes out anyway (§5).
+  - **There is no readiness gate on undocking.** Command can leave whenever. The crew has to say
+    "wait." That gives even the vendor run one small voice moment at the exit, without making the
+    whole breather load-bearing.
