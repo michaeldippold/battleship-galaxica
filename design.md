@@ -56,6 +56,8 @@ the docs should say so when it happens.
    moment it happens.
 4. **The ship is the persistent object, not the game.** A ship diagram that every system writes to
    and every station sees part of. It is the war table. It is *not* the only surface; see §4.
+   DRADIS is its outward twin, persistent for a leg rather than a campaign, and obeys the same
+   base-plus-overlays rule.
 5. **Stakes are lives, and they stay spent.** A choice that kills people leaves a mark on the ship.
    Grief is authored, never rolled (borrowed from Dispatch, see §6).
 6. **Chase "more expensive than it should look."** The browser's ceiling is far higher than
@@ -150,12 +152,22 @@ initiative resolves it is open information. **The game never assigns hidden role
 
 ---
 
-## 4. The three surfaces
+## 4. The three surfaces: two diagrams and a viewscreen
 
 Every station is a full-screen console: one browser window, one job. Three kinds of surface appear
-on those consoles, in different proportions per station.
+on those consoles, in different proportions per station. Two of them are diagrams that obey the
+same rule, and the rule is the game's information model in one sentence:
 
-### The ship diagram (always present)
+> **A base layer everyone sees; overlays that are shown, partly shown, or hidden per station; and
+> interaction that belongs to whichever station owns the verb.** *(ruled, owner 2026-09-05)*
+
+The ship diagram looks **inward**: what we are. DRADIS looks **outward**: where we are and what
+is around us. **Two things are never asymmetric: what ship we are in, and where we are.** Every
+station gets the hull outline and every station gets the local sky, planets, stars, the station we
+are docked at. That is the crew's common ground, and everything interesting is layered on top of
+it for some of them and not others.
+
+### The ship diagram (inward, always present)
 
 An SVG deck plan of the human ship. Layers: hull outline, compartments, systems as nodes, crew and
 repair teams as tokens, damage, fire, atmosphere, power flow, and whatever a scene adds. **Every
@@ -182,15 +194,35 @@ But not every decision goes on it: audience is a dial (§3), and a scene can kee
 one station's console and put only the alien's face on the viewscreen. Putting something on it
 is still an action with an owner and a cost (pillar 7).
 
-### The battlemap (running state)
+### DRADIS (outward, always present)
 
-DRADIS. A scope with contacts, bearings, IFF, missile tracks, sensor arcs, jamming, and ghosts.
-Interactive: designate a contact, assign a salvo, watch the tracks curve out. Different stations see
-different overlays of it; Tactical sees weapons solutions, Operations sees classification
-confidence, Command sees the helm and a summary.
+*(Re-ruled 2026-09-05. This was first written as "the battlemap," a combat-only surface. The owner
+corrected it: DRADIS is an interactive, flattened-to-2D map of the space around the ship, present
+in every clock state, available to every station, with some, more, or all of its overlays hidden
+per player. The earlier "not a map game" drift vector is rewritten in §9 to match.)*
 
-**DRADIS hides certainty, never objects (owner, 2026-09-05).** The game always knows what a
-contact is; the scope withholds the *meaning*, and the meaning is the content. An unidentified
+A 2D map of local space. **Base layer, seen by all:** where we are, the fixed sky of this leg,
+planets, stars, the station we are docked at, the nebula we are hiding in. **Overlays, per
+station:** contacts, bearings, IFF, classification confidence, missile tracks, weapons solutions,
+sensor arcs, jamming, decoys, anomalies, other ships. **Interaction, per verb:** designate a
+contact, assign a salvo, plot a course, drop a decoy, watch the tracks curve out. View and
+interaction are both available to every station in principle; what each station actually gets is
+the slice. Tactical sees weapons solutions, Operations sees classification confidence, Command
+sees the helm and a summary, and nobody sees all of it.
+
+Because DRADIS is present in every clock state, the clock's transitions happen *on* it. The alien
+ship that is issuing the ultimatum is a contact on the scope during the fuse; the station you are
+docked at is on the scope during the vendor run; when the fuse runs out and the clock starts, the
+same scope becomes the fight. Nothing switches surfaces.
+
+DRADIS persists for the length of a leg. The wreck you made, the mine you laid, the decoy still
+drifting, are there until the leg ends. The ship diagram persists for the length of the campaign.
+**The save is therefore two surfaces, not one:** the ship, and the local space of the current leg.
+
+**DRADIS hides certainty, never objects (owner, 2026-09-05).** This is about what the *crew*
+can collectively know; which station sees which overlay is the asymmetry and is a separate dial.
+The game always knows what a contact is; the scope withholds the *meaning*, and the meaning is
+the content. An unidentified
 blip is on the scope, and naming it is Operations' job and the captain's question. A jammed
 return is on the scope, smeared, and someone has to say "I can't tell if that's one ship or
 three." A decoy is on the scope until someone proves it is not a ship. The only thing genuinely
@@ -271,8 +303,9 @@ Dispatch has a small narrative engine that transfers almost whole:
 
 A campaign is a sequence of **legs**. A leg is: transit, then an arrival (a world, a station, an
 encounter, or nothing), then zero or more scenes in a paused clock state, then possibly combat,
-then the next leg. The ship diagram is the save file; whatever the leg did to the ship is still
-there next session. Sessions are a few legs long. A campaign is many sessions.
+then the next leg. The save is the ship diagram plus the current leg's local space on DRADIS;
+whatever the leg did to the ship is still there next session, and whatever you did to the sky
+around you is there until the leg ends. Sessions are a few legs long. A campaign is many sessions.
 
 ### Campaign shapes, and what each does to the enemy-scale question
 
@@ -392,8 +425,13 @@ Named now so they can be spotted later.
   talking, never to the rules.
 - **Not a pre-resolved battle.** See §8.
 - **Not PvP.** Ever.
-- **Not a map game.** The sibling projects found their identity in a map; this one's persistent
-  object is the ship. If a sector map appears, it is a campaign surface, not the game.
+- ~~**Not a map game.**~~ **Rewritten 2026-09-05 as: not a territory game.** The first version
+  said no map; the owner overruled it, because DRADIS *is* a map of local space and it is one of
+  the two base surfaces every station sees (§4). What the drift vector was actually guarding
+  against survives: the sibling projects found their identity in a map of *territory*, ground to
+  hold, take, and grow across. This game has no territory. Local space is a tactical surface for
+  one leg, wiped at the next; the ship is the only thing you keep. If a sector-scale map appears
+  for choosing the next leg, it is a campaign menu, not a board you win on.
 
 ---
 
