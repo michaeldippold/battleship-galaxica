@@ -259,7 +259,16 @@ the first real playtest finds what the tests did not.
   whether the game should be turn-based for testing. Neither: the clock becomes a dev control
   (pause, step, slow), and Claude can crew three stations during a playtest. Recorded in §8.
 
-## 3. The two things to decide before anything else
+## Owner's responses, round three (2026-09-07)
+
+- **Scene restart on destruction:** "fine for now," with the owner's own caveat that it makes a
+  campaign unlosable and is functionally an autosave; may be relitigated once losing can be felt.
+  Nobody wants to restart a campaign every time during testing.
+- **Every verb works on every object:** "ship it." Ruled.
+- The critique is closed. Both items in §3 below were decided: the hazard replaced the lead, and
+  instrumentation with a stills-and-subtitles viewscreen replaced the sensor-image idea.
+
+## 3. The two things to decide before anything else *(both decided; kept as written)*
 
 From both angles, the same two items rise to the top:
 

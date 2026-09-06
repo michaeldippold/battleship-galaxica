@@ -1,9 +1,13 @@
 # Battleship Galaxica — Design
 
-> **Status: first pass, 2026-09-05. Docs only, no code.** One evening of design. Lines marked
-> **ruled** are the owner's decisions; everything else is an argument to be had. `todo.md` carries
-> the consolidated ruled list. When a later session supersedes something, mark it and keep the
-> reasoning; do not delete it.
+> **Status: design canon, last full pass 2026-09-07. Docs only, no code.** Two days of design.
+> Lines marked **ruled** are the owner's decisions; everything else is an argument to be had.
+> `todo.md` carries the consolidated ruled list and the open questions; `story.md` carries the
+> story canon and how it was reached; `critique.md` is a dated review with the owner's responses.
+> When a later session supersedes something, mark it and keep the reasoning; do not delete it.
+> Vocabulary: a **scene** is a region of space (what DRADIS shows); the **braid** is the
+> unidirectional node map home; a **beat** is a story moment inside a scene. "Leg" and "road" are
+> retired terms.
 
 ---
 
@@ -14,7 +18,9 @@
 Four stations on the bridge. Four friends open a browser each, join a private table by invite
 code, and take one; fewer friends combine seats, more split them. The core is live combat where no
 station can see the whole picture and the crew has to talk. Around the combat is a campaign: a long
-road home, with hails, ultimatums, docking, and choices that cost lives and stay costed.
+way home, with hails, ultimatums, docking, and choices that cost lives and stay costed. Something
+is following them. It comes to what it notices, and once it knows where a thing is, it can simply
+be there (`story.md`).
 
 **The scope anchor (ruled by the owner).** The original idea is *Battlestar Galactica crossed with
 Artemis, or at least the combat is.* Both halves are real-time combat. Anything that makes the
@@ -101,7 +107,7 @@ The owner named four things the game must do. They reduce to one clock and one d
 |---|---|---|---|
 | **Running** | Moves whether you act or not | Combat, transit, a boarding action | Station actions |
 | **Paused with a fuse** | Holds still; a countdown burns; expiry is a scripted consequence | Ultimatum, a hail that demands an answer, a reactor about to go | Decisions, and whatever initiatives the scene allows |
-| **Paused** | Waits indefinitely | Docked, a story scene, the after-action review | Decisions, initiatives |
+| **Paused** | Waits indefinitely | Docked, a story beat, the after-action review | Decisions, initiatives |
 
 Mode changes are events. A fuse expiring is one of them, and "the battle starts" is a transition
 from paused-with-fuse to running.
@@ -183,7 +189,7 @@ station sees the outline; each station sees only a few layers.** That is the asy
 
 It is the war table and the save file made legible: battle damage marks it, casualties mark it,
 refugees you took aboard live in a compartment on it, the reactor you overclocked to escape is a
-scorched region on it, and a moral choice in a story scene can permanently change what a
+scorched region on it, and a moral choice in a story beat can permanently change what a
 compartment is.
 
 Multiple hull outlines are cheap once the layer model exists. Enemy outlines appear on Operations
@@ -202,7 +208,7 @@ to dock. Whatever out.]` or `[../....//./././.aasdd...]` or `[Lower shields and 
 boarded.]` To the extent the crew ever "talks" to anything, it picks from two or three replies:
 `<tell them about the thing>`, `<tell them they must stop broadcasting>`, `<warn them not to
 contact you>`. That is the Choose Your Own Adventure. Put it on everyone's screen with time to
-debate and a story scene becomes an event like a combat; put it on a fuse and watch them
+debate and a story beat becomes an event like a combat; put it on a fuse and watch them
 scramble. A fuzzy, permanently unintelligible audio cue may exist someday and can be tabled
 forever. This is Dispatch's caller thread on a bigger screen, and it is the cheapest thing the
 browser does.
@@ -331,15 +337,30 @@ me please, I'm the captain" thing; many parts of the game may *feel* turn-based,
 lively. Not yet designed: the enemy roster, damage model, weapons, power and heat, small craft as
 abstracted tokens.
 
+**What the story now tells combat (2026-09-07), for when it is unpinned:** loudness is a player
+leak (jump wakes, broadcasts, active sensors) and it is what the Shadow follows (§6); the Shadow
+arrives on the scope inside the scene as a planet-sized object and can be scanned, hailed, and
+shot, with authored answers that evolve (§4, §6); a torpedo fired at it is a scan by other means;
+ordinary aliens vary in scale by faction, swarms of leaky little ships or one silent battleship
+(§6); ship destruction restarts the scene (§6), so a lost fight costs a scene, not a campaign.
+
 ---
 
 ## 6. The campaign
 
-A long road with worlds along it, structured like a Choose Your Own Adventure between battles.
-Arriving at a world is an orbit-and-do-things scene, typically in a paused clock state (which
-state is open question 7). *(Assumption flagged
-by Claude, not ruled: "never leaving the ship" may be a leftover from the board game attempt. An
-away team reporting in by radio, with the bridge deciding, fits the framing device and is cheap.)*
+A braid of scenes with worlds along it, structured like a Choose Your Own Adventure between
+battles. Arriving at a world is an orbit-and-do-things scene, typically in a paused clock state
+(which state is open question 7). The crew never leaves the ship (open question 6, answered).
+*(An earlier note here flagged "never leaving the ship" as a possible board-game leftover; the
+owner gave it a story reason instead and ruled it.)*
+
+**The story is ruled and lives in `story.md`.** In one paragraph: an exploration ship of a
+Starfleet-shaped service finds an ancient beacon in a region charted empty; the beacon is real;
+something that looks like a planet arrives; the region is empty because of it; it comes to what
+it notices and, once it knows where a thing is, can simply be there; so the crew cannot call home
+and goes home the long way, by jumps, as quietly as it can, with the thing behind it, slow and
+illegible, and every stop a risk and a reward. The rest of this section is the rules that story
+imposes on the game.
 
 ### Borrowed from Dispatch's scripting and Director
 
@@ -403,14 +424,16 @@ Dispatch has a small narrative engine that transfers almost whole:
 - **The demonstration death is suffered, not witnessed (ruled, owner 2026-09-07).** Sit still and
   you lose. This is a prerequisite for teaching that the game is actively played and buttons must
   be pressed; the owner's last two browser games went too long without lose conditions and played
-  themselves. That is the Chell-in-the-fire example, literally. *Claude's proposal, not ruled:*
-  ship destruction restarts the **scene**, from the ship state at scene entry, since the scene is
-  the natural save granularity and a multi-session campaign of four adults' evenings should not
-  permadeath on a physics mistake. The too-late ending has no rewind; it is the end. "Stakes stay
-  spent" is about choices, not about dying.
-- **Candidate rule from `story.md` batches 1 and 3, effectively confirmed by the owner's "you can
-  only scan, shoot, or hail things on DRADIS" (2026-09-07): every verb works on every
-  object.** Anything on DRADIS can be hailed, scanned, or shot. Unauthored objects give a standard
+  themselves. That is the Chell-in-the-fire example, literally.
+- **Ship destruction restarts the scene (ruled "fine for now," owner 2026-09-07; may be
+  relitigated).** The restart is from the ship state at scene entry, since the scene is the
+  natural save granularity. The owner's own caveat: this makes a campaign unlosable except by the
+  too-late ending, and is functionally an autosave. Accepted because nobody wants to restart a
+  campaign every time during testing, and because "stakes stay spent" is about choices, not about
+  dying. The too-late ending has no rewind; it is the end. Revisit once the game is playable and
+  the cost of a real loss can be felt.
+- **Every verb works on every object (ruled, owner 2026-09-07: "ship it").** Originally a
+  candidate from `story.md` batches 1 and 3. Anything on DRADIS can be hailed, scanned, or shot. Unauthored objects give a standard
   answer (static, rock, gravel); authored objects give a written one. One format, the difference is
   whether someone wrote it, which is Dispatch's spine-and-filler shape applied to the sky.
 
@@ -432,15 +455,17 @@ The owner hated the earlier terms ("leg," "road"), so they are retired and renam
 - This answers open questions 9 and 10 (§10). The wipe-at-scene-end rule stands and is now
   free: nothing is ever revisited. "Places remember you" survives as story flags that later
   scenes read.
-- **A beat** is a story moment inside a scene (Dispatch's word). Where this document says "story
-  scene" in older text it means a beat; the docs pass will tidy that.
+- **A beat** is a story moment inside a scene (Dispatch's word). The docs pass of 2026-09-07
+  replaced "story scene" with "beat" everywhere it meant one.
+- **Open inside this ruling:** whether authored scenes are bridge nodes every path passes through,
+  or placed on some paths only; and how many scenes a session is.
 
 *(Earlier version, kept for the reasoning; "leg" renamed to "scene" mechanically:)*
 
 ### What a campaign is, mechanically (ruled, owner 2026-09-05)
 
 A campaign is a sequence of **scenes**. A scene is: transit, then an arrival (a world, a station, an
-encounter, or nothing), then zero or more scenes in a paused clock state, then possibly combat,
+encounter, or nothing), then zero or more beats in a paused clock state, then possibly combat,
 then the next scene. The save is the ship diagram plus the current scene's local space on DRADIS;
 whatever the scene did to the ship is still there next session, and whatever you did to the sky
 around you is there until the scene ends. Sessions are a few scenes long. A campaign is many sessions.
@@ -457,7 +482,8 @@ universe question. Four shapes were weighed, with what each implies:
 | **The Station** | Deep Space Nine | You stay put; politics comes to you | Everyone, by turns. Named to be rejected: it is not a road home and the ship is not the persistent object of a place |
 | **The Road with a Shadow** | Voyager plus Galactica | The Road, with one pursuer as the recurring spine antagonist who shows up in other people's territory | Locals vary by faction; the pursuer is always a duel, always hidden, and the crew comes to know its leaks personally |
 
-**Ruled (owner, 2026-09-05): the Road with a Shadow.** The owner had arrived at it independently.
+**Ruled (owner, 2026-09-05): the Road with a Shadow**, since renamed **a braid of scenes with a
+Shadow behind** (the shape is unchanged; only the words were hated). The owner had arrived at it independently.
 It dissolves the enemy-scale question rather than answering it: scale is something you learn about
 each alien people, and learning it is campaign progress. It gives the campaign a spine antagonist
 for the authored grief (Dispatch's spine) while the locals supply the filler encounters (Dispatch's
@@ -478,19 +504,24 @@ is the rule that keeps the campaign authorable: a scene is content, and content 
 
 ### Questions the universe has to answer that the game cares about (owner-led)
 
-The story is the owner's. These are the structural facts the game needs from it, not proposals.
-*(The owner is sleeping on these as of 2026-09-05; answers to follow.)*
+The story is the owner's. These are the structural facts the game needs from it. **Answered
+2026-09-06 and 2026-09-07 through the story pile; the answers are canon in `story.md`.**
 
-1. **Why one human ship?** Last of its kind, cut off, exiled, or just far from a fleet that exists.
-   This decides whether "home" is a place, a people, or a lie.
-2. **What is home, and does the crew know where it is?** A destination gives the campaign a
-   direction and a distance readout. An unknown one gives it a search.
-3. **Why is everyone else alien?** Whether humans are new here, forgotten here, or hunted here
-   colors every hail.
-4. **What does the pursuer want**, if there is one? Revenge, cargo, the ship itself, a person
-   aboard. This is the mutiny's fuel and the ultimatum's leverage.
-5. **What can the crew never take back?** The DS9 answer. The one or two kinds of choice the
-   campaign is built to make the crew regret and defend.
+1. **Why one human ship?** An exploration ship that cut itself off. Nobody stranded it; it cannot
+   call home without ending home. *(Asked as: last of its kind, cut off, exiled, or far from a
+   fleet? This decides whether "home" is a place, a people, or a lie.)*
+2. **What is home, and does the crew know where it is?** Earth, known address, a direction and a
+   distance. It can never be pointed at. *(Asked as: a destination gives a direction; an unknown
+   gives a search.)*
+3. **Why is everyone else alien?** The region is empty because of the thing; humans are visitors
+   who came for the beacon; the locals live at the edges and some of them know. *(Asked as: new
+   here, forgotten here, or hunted here colors every hail.)*
+4. **What does the pursuer want?** Nothing sayable. It comes to what it notices. *(Asked as:
+   revenge, cargo, the ship, a person aboard. The answer is none of those, which is why the
+   ultimatum's leverage and the mutiny's fuel had to come from elsewhere: from locals, and from
+   the seats.)*
+5. **What can the crew never take back?** Who they led it to. *(The DS9 answer: the one kind of
+   choice the campaign is built to make the crew regret and defend.)*
 
 ---
 
@@ -598,8 +629,9 @@ Named now so they can be spotted later.
   the two base surfaces every station sees (§4). What the drift vector was actually guarding
   against survives: the sibling projects found their identity in a map of *territory*, ground to
   hold, take, and grow across. This game has no territory. Local space is a tactical surface for
-  one scene, wiped at the next; the ship is the only thing you keep. If a sector-scale map appears
-  for choosing the next scene, it is a campaign menu, not a board you win on.
+  one scene, wiped at the next; the ship is the only thing you keep. The braid (§6) is exactly the
+  "campaign menu" this guard allows: a node map for choosing the next scene, never a board you
+  win on, and never one you can go back across.
 
 ---
 
@@ -629,13 +661,14 @@ Named now so they can be spotted later.
    a spaceship HUD where they can fly around.
 7. **Which clock state is diplomacy?** Paused with a fuse feels right for ultimatums; paused for
    negotiation. Could all be running. Not ruled.
-8. **Story.** Separate ideation, owner-led. The game docs assume: one human ship, everyone else is
-   alien, a Starfleet-parody frame, a road home with a Shadow behind. The five structural questions
-   the game needs answered are in §6; `story.md` carries the pile and a first taping-pass draft.
+8. ~~**Story.**~~ **Answered 2026-09-07.** The story is ruled; `story.md` carries the canon and
+   the pile it came from, and §6 above carries the rules it imposes on the game.
 
 9. ~~**IMPORTANT — What is a scene, spatially? Is a planet a scene?**~~ **Answered 2026-09-07:**
    a scene is a region of space, the thing DRADIS shows, containing planets and ships and whatever
-   else; a planet is an object in a scene. See §6, Vocabulary. *(Original question follows.)* *(owner, 2026-09-06)* The owner's
+   else; a planet is an object in a scene. See §6, Vocabulary.
+
+   *Original question (owner, 2026-09-06):* the owner's
    instinct: a scene is a **local region of space**, scaled so a planet is big but you do not fall
    into it and die in the physics sim. That makes a scene less a place and more a **scenario that
    can change**: first visit, a planet and a probe; something destroys the probe while you are
@@ -645,7 +678,9 @@ Named now so they can be spotted later.
 
 10. ~~**IMPORTANT — Can players return to a scene or region?**~~ **Answered 2026-09-07: no.** The
     campaign is a braid: unidirectional, forks and choices, authored bridge nodes plus a random
-    pool, every scene change a jump. See §6, Vocabulary. *(Original question follows.)* *(owner, 2026-09-06)* A game-mechanism
+    pool, every scene change a jump. See §6, Vocabulary.
+
+    *Original question (owner, 2026-09-06):* a game-mechanism
     pillar that needs to settle early, because it *is* the whole of "what happens between you find
     out and you arrive home." Three shapes:
     - **Return allowed, freeform:** a node map you explore; jumps you have made are logged and you
@@ -732,7 +767,8 @@ When a fifth or sixth human is present a required station splits, so nothing new
 - **Damage Control** splits from Engineering, taking repair teams, fire, and atmosphere.
 - **Quartermaster** (new, proposed) takes the abstracted crew: casualties, morale, refugees, the
   doctor, the marines. This is where "a lot more people on the ship" gets a seat when there is one,
-  and where boarding actions and the mutiny live.
+  and where boarding actions live. *(An earlier draft put the mutiny here too; the mutiny is now a
+  seat vote available to any player, §3.)*
 
 With fewer than four humans, stations combine the way Captain Sonar's do: one person takes two
 screens. The single-human, four-window configuration is Command plus everything, and it is the

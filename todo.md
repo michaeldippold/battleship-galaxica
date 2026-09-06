@@ -1,86 +1,88 @@
 # Battleship Galaxica — Todo
 
-> Design-only project for now. This file tracks the *conversation*, not code.
+> Design-only project for now. This file tracks the *conversation*, not code. `design.md` is the
+> game canon; `story.md` is the story canon; `critique.md` is a closed review.
 
-## STATUS (2026-09-05)
+## STATUS (2026-09-07)
 
-`design.md` is the canon. One evening of design, docs only. Ruled so far:
+Two days of design, docs only, twenty-odd commits. The game and the story are both ruled to the
+point where combat can be designed. Vocabulary: **scene** (a region of space, what DRADIS shows),
+**braid** (the unidirectional node map home), **beat** (a story moment in a scene). "Leg" and
+"road" are retired; do not reintroduce them.
+
+### Ruled: the game
 
 - Browser-native stack; the agent must be able to build, test and deploy all of it.
 - Humans only at stations; the owner never writes bots; private invite-only tables; no PvP; no
   lobbies. A game-control API exposes exactly a station's slice and verbs.
 - Combat is live, never pre-resolved. The sim is a pure module that ticks live and is reproducible
-  from seed plus recorded inputs.
+  from seed plus recorded inputs. The clock is also a dev control (pause, step, slow) for solo
+  playtesting; four-handed tiled play is supported at any speed; clicks per station per minute
+  comes free from the input log.
 - Voice is assumed on Discord and never integrated. The voice test: remove it and the concepts
   where communication matters must break. Every station's slice holds something another station
   needs and cannot get elsewhere.
 - Every action costs a specific teammate something (pillar 7). "Press all the buttons" must fail.
-- The ship is the persistent object, not the game. The viewscreen is truly shared.
 - One clock with three states (running, paused with a fuse, paused) and one decision primitive
-  (owner, audience, options, fuse). Initiatives are player-initiated actions with their own rules
-  and asymmetry, never hidden roles.
+  (owner, audience, options, fuse). Audience is a dial; capability is visible, options are hidden.
+- Initiatives are player-initiated actions with their own rules, never hidden roles. The mutiny is
+  a seat-swap vote with nothing attached.
 - Four stations: Command (captain + helm), Tactical, Operations (sensors + comms), Engineering.
-  Optional splits: Comms, Damage Control, Quartermaster (proposed).
-- Docked ownership is exclusive; only the owner sees their checklist; no readiness gate on
-  undocking. Docked time is a WoW vendor run, not a management layer.
-- Talking is a real exit from combat; enemy willingness is scripted.
-- Campaign: a braid of scenes with a Shadow behind (was "the Road with a Shadow"). Verbs derive
-  from where you are and who is there, except initiatives. The Shadow makes you haul ass; the
-  world makes you want to slow down.
-- Human ship is Voyager-like: no piloted small craft; the rest of the crew is abstracted.
+  Optional splits: Comms, Damage Control, Quartermaster (proposed). Docked ownership is exclusive;
+  only the owner sees their checklist; no readiness gate on undocking.
+- Three surfaces: the ship diagram (inward, campaign-persistent), DRADIS (outward, a 2D map of
+  the scene, present in every clock state, scene-persistent), the viewscreen (truly shared;
+  stills, subtitles, two or three replies; no animation, no voice). Base layer for all plus
+  per-station overlays. Two things are never asymmetric: what ship we are in and where we are.
+  DRADIS hides certainty, never objects. The sim is planar. Gravity events are in bounds.
+- The look is instrumentation. The viewscreen is the break from it.
+- Every verb works on every object: hail, scan, or shoot anything on DRADIS; unauthored things
+  give a standard answer, authored things give a written one.
+- Talking is a real exit from combat; enemy willingness is scripted. Enemy scale is a faction
+  trait.
+- The campaign is a braid of scenes with a Shadow behind. Verbs derive from where you are and who
+  is there, except initiatives. No returns; places remember you through story flags.
+- The crew never leaves the ship. The human ship is Voyager-like with no piloted small craft.
+- Ship destruction restarts the scene (fine for now; functionally an autosave; may be
+  relitigated). The too-late ending has no rewind.
+- Hosting: an authoritative Node process, run locally for a long time. Not a management game, not
+  social deduction, not a territory game, not PvP.
 
-Late additions the same night, from the owner's bedtime read: audience is a dial (capability
-visible, options hidden); DRADIS hides certainty, never objects; DRADIS is a map of local space
-present in every clock state, the ship diagram's outward twin, with base-for-all plus per-station
-overlays; the save is two surfaces (ship for the campaign, local space for the scene); "not a map
-game" became "not a territory game"; returning to a place is a new scene with the same setting, and
-places remember you through story flags, never through the tactical surface surviving.
+### Ruled: the story (`story.md`, Canon section)
 
-Pinned by the owner: combat design (see `design.md` §5 for what it must satisfy).
-Sleeping on: the five universe questions in `design.md` §6.
+The predatory planet; it comes to what it notices and can simply be there; no button for calling
+home; the hazard, not a timer; act one as a tutorial string that milks Starfleet optimism; the
+beacon's payload varies; hailing it always gets a written answer, never a conversation; sit still
+and die, proven once; the five structural answers, the last of which is "who they led it to."
 
-## STATUS UPDATE (2026-09-07)
+### Pinned
 
-The story pile is complete and answered (`story.md`, `critique.md`). Vocabulary changed: **scene**
-(a region of space, what DRADIS shows) and **braid** (the unidirectional node map home). "Leg"
-and "road" are retired. Ruled today: no button for signaling home (futile and fatal; once it knows
-where something is, it can simply be there); the Shadow's arrival is a hazard raised by loudness
-and fired by authored triggers, never a timer; the mutiny is a seat-swap vote; the viewscreen is
-stills plus subtitles plus two or three replies; the look is instrumentation; act one is a tutorial
-string; the crew never leaves the ship; the Shadow appears on DRADIS inside the scene; the beacon
-payload varies; the demonstration death is suffered; hailing it always gets an authored answer and
-never a conversation; hosting is a local authoritative Node process; the clock is a dev control
-for solo playtesting. IMPORTANT questions 9 and 10 are closed.
+Combat design, by the owner. `design.md` §5 lists what it must satisfy and what the story now
+tells it.
 
-## Start of next session
+## Open questions (`design.md` §10 and §6)
 
-- [ ] **Docs pass**: the rename left "story scene" meaning "beat" in older text; tidy. Then decide
-      whether `story.md` graduates from post-it status to a canon story doc, or the rulings simply
-      live in `design.md` §6 and `story.md` stays the record of how they were reached.
-- [ ] **Two Claude proposals await a ruling**: ship destruction restarts the *scene* (design.md
-      §6, demonstration death); the every-verb-on-every-object rule as formally ruled.
-- [ ] Then: **unpin combat**. The story now tells combat what it needs (the hazard, loudness as a
-      leak, the Shadow on the scope, torpedoes as a scan by other means).
+- [ ] Q5 **Campaign persistence**: one crew per campaign, drop-in at a seat, or both; how many
+      scenes a session is.
+- [ ] Q7 **Which clock state is diplomacy**: paused with a fuse, paused, or running.
+- [ ] Braid detail: are authored scenes bridge nodes every path crosses, or placed on some paths?
+- [ ] A third ending, and every name.
 
 ## Next conversations, in the order they unblock each other
 
-1. [ ] **The five universe questions** (`design.md` §6). Owner-led. Their answers name the Shadow,
-       define home, and decide what the crew can never take back.
-2. [ ] **Scene content.** What a world scene is, what a station scene is, whether away missions exist
-       (open question 6), which clock state diplomacy lives in (open question 7), how scenes are
-       paced against the Shadow.
-3. [ ] **Design the combat loop for real** *(pinned)*: the enemy's leaks, what each station sees on
-       DRADIS, the damage model on the ship diagram, weapons and power, the cost of a mid-battle
-       hail. This is the game; spend the time here.
-4. [ ] **The diagram's layer model**: which layers exist, which station sees which.
-5. [ ] **Campaign persistence** (open question 5): one crew per campaign, drop-in at a seat, or both.
-6. [ ] **First spike candidates** (when code starts): (a) four browser windows on one live tick loop
-       with per-station slices, including the four-visible-windows load budget (critique 2.3, as
-       corrected: the madman tiles, not tabs), (b) an SVG
-       ship diagram with layers, (c) a DRADIS scope, (d) **Discord Activities**: run the client as
-       an embedded app in a voice channel so the channel is the table. Owner: "awesome." Verify
-       the Embedded App SDK constraints and distribution rules before betting on it. Pick the one
-       that most changes the design when seen.
+1. [ ] **Unpin combat.** The enemy's leaks and the crew's leaks (loudness); what each station sees
+       on DRADIS; the damage model on the ship diagram; weapons, power and heat; the cost of a
+       mid-battle hail; what a torpedo does to the thing. This is the game; spend the time here.
+2. [ ] **The diagram's layer model**: which layers exist, which station sees which.
+3. [ ] **Scene content**: what a world scene, a station scene, and an encounter scene each offer;
+       the random pool versus the authored bridges; pacing against the Shadow.
+4. [ ] **Persistence and sessions** (Q5).
+5. [ ] **First spike candidates** (when code starts): (a) four browser windows on one live tick loop
+       with per-station slices, plus the four-visible-windows load budget, (b) an SVG ship diagram
+       with layers, (c) a DRADIS scope with a gravity event, (d) **Discord Activities**: the client
+       as an embedded app in a voice channel so the channel is the table; verify the Embedded App
+       SDK constraints and distribution rules before betting on it. Pick the one that most changes
+       the design when seen.
 
 ## Standing rules for these docs
 
@@ -89,3 +91,4 @@ for solo playtesting. IMPORTANT questions 9 and 10 are closed.
 - Test every new idea against the scope anchor: *BSG real-time combat × Artemis real-time combat.*
 - After a long session, do a whole-docs pass before committing: the last ten minutes must not
   contradict the first two hours.
+- Use the vocabulary: scene, braid, beat.

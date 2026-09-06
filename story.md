@@ -1,11 +1,94 @@
 # Battleship Galaxica — Story
 
-> **Status: post-it notes, 2026-09-06. Nothing here is law.** The owner is moving fragments in
-> from a separate story thread, in the order they arrive, in roughly their own words. Claude
-> captures; Claude does not rule. Expect the pile to contradict itself; that is how it is being
-> built. A taping pass comes after the pile is complete: group, find the spine, name the
-> contradictions, draft something to argue with. Until then, `design.md` is the only canon and
-> this file defers to it.
+> **Status: story canon as of 2026-09-07, with the pile it came from kept below.** The pile
+> arrived 2026-09-06 as post-it notes, was taped into a draft, critiqued (`critique.md`), and
+> answered by the owner. The **Canon** section is what is ruled. Everything after it (batches,
+> margin notes, taping pass, treatment draft 2) is the record of how the canon was reached and
+> may use retired words ("leg," "road") and struck-through choices; where it disagrees with the
+> Canon section or with `design.md`, the Canon and `design.md` win. Vocabulary: a **scene** is a
+> region of space, the **braid** is the node map home, a **beat** is a story moment in a scene.
+
+---
+
+## Canon (ruled, owner, 2026-09-06 and 2026-09-07)
+
+### The premise
+
+An exploration ship of a Starfleet-shaped service, crewed by professionals who say "captain" and
+mean it, draws the best mission in the service's history: an ancient beacon in a region of space
+charted as empty. The first scenes are that mission and the small ones on the way to it, a tutorial
+string that milks Starfleet optimism: simple contact, pick up and deliver, a small winnable
+combat, a CYOA text tree. Someone says "make it so."
+
+The beacon is real. It is what it says on the tin: a record left by a people who are gone,
+carrying something worth crossing a galaxy for. Its payload varies by campaign; the outcome is the
+same and the payload changes how the crew feels about it, cruel universe or ancient savior.
+
+While the crew is still looking at it, something arrives. On DRADIS it is a planet, inside the
+scene, much bigger than the ship, close enough to cause problems and far enough to survive.
+Sensors disagree about it. It has biology, or something that reads as biology. Its size is wrong.
+Anomalies coincide with it, and change rules, and nobody is meant to know whether they come from
+it. The region is empty because of it. It is the Fermi paradox's apex predator, and the beacon is
+not the only thing it has lured.
+
+### The rule
+
+**It comes to what it notices, and once it knows where something is, it can simply be there.**
+Broadcasts draw it. Jump wakes draw it. Anything loud near you is a risk. Sitting dark and still
+is the one thing that makes it lose you. Its arrival is never a timer: a low, illegible chance
+that rises with loudness, plus authored triggers when someone does something they should not
+have. A crew that starts a stopwatch sees no pattern. Once per campaign it is fast.
+
+**There is no button for calling home.** A jump beats any signal, so a burst toward Earth warns
+nobody, and it is a directional transmission the thing can triangulate. A crew that sent it would
+have lost at that moment and not found out for many jumps. The story outlaws it; the game has no
+control for it; the game says why, in no uncertain terms.
+
+**If you sit still, you die.** The game proves it once, at the beacon, by letting you. This is the
+Chell-in-the-fire lesson: the game is actively played. Ship destruction restarts the scene from
+the ship state at entry (an autosave, fine for now, may be relitigated).
+
+### The way home
+
+Home is Earth. The crew knows where it is and how far, and can never point at it. The way is a
+**braid**: a unidirectional node map of scenes, forks and choices on the way, authored scenes and
+a random pool, no going back, every scene change a jump. The crew never leaves the ship.
+
+On every scene the crew can hail, scan, or shoot anything on DRADIS. Unauthored things answer
+with static, rock, or gravel. Authored things answer with writing. The thing itself can be hailed,
+scanned, and shot, and every answer is written, several versions, evolving over the campaign:
+nothing, gibberish, coordinates, screams. It is never an intelligent two-way conversation. That
+would be too familiar for cosmic horror. A torpedo fired at it is a scan by other means.
+
+The world is built to make the crew want to stop: supplies, fuel, people to save, people to warn,
+things to scan, things to trade. Every stop pays, and every stop is time the thing can use. Warning
+people is never a system; it is an option inside a hail, and what the locals do with it is the
+scene's writing: they believe you, they do not, they already knew, they worship it, they light up
+the sky with broadcasts as you jump out, they ask you to lead it toward someone else.
+
+### The ending
+
+Arrive ahead of it and win, and what the crew carries makes the winning mean something. Arrive
+too late and the failure is a place on DRADIS: an extinction event, just in time to see that you
+already failed. Whether there is a third ending is open.
+
+### The five structural answers
+
+1. **Why one human ship?** It cut itself off. Nobody stranded it.
+2. **What is home?** Earth, known, never pointed at.
+3. **Why is everyone else alien?** The region is empty because of it; humans came for the beacon;
+   the locals live at the edges.
+4. **What does it want?** Nothing sayable. It comes to what it notices.
+5. **What can the crew never take back?** Who they led it to.
+
+### Deliberately open
+
+What it is. The beacon's several payloads. The third ending. Every name: the ship, the crew, the
+dead people, the thing. Especially the thing.
+
+---
+
+*(Everything below is the record. Retired words and struck choices are kept as history.)*
 
 ---
 
