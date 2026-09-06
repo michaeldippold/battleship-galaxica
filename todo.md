@@ -24,39 +24,50 @@
 - Docked ownership is exclusive; only the owner sees their checklist; no readiness gate on
   undocking. Docked time is a WoW vendor run, not a management layer.
 - Talking is a real exit from combat; enemy willingness is scripted.
-- Campaign: the Road with a Shadow. Legs. Verbs derive from where you are and who is there, except
-  initiatives. The Shadow makes you haul ass; the world makes you want to slow down.
+- Campaign: a braid of scenes with a Shadow behind (was "the Road with a Shadow"). Verbs derive
+  from where you are and who is there, except initiatives. The Shadow makes you haul ass; the
+  world makes you want to slow down.
 - Human ship is Voyager-like: no piloted small craft; the rest of the crew is abstracted.
 
 Late additions the same night, from the owner's bedtime read: audience is a dial (capability
 visible, options hidden); DRADIS hides certainty, never objects; DRADIS is a map of local space
 present in every clock state, the ship diagram's outward twin, with base-for-all plus per-station
-overlays; the save is two surfaces (ship for the campaign, local space for the leg); "not a map
-game" became "not a territory game"; returning to a place is a new leg with the same setting, and
+overlays; the save is two surfaces (ship for the campaign, local space for the scene); "not a map
+game" became "not a territory game"; returning to a place is a new scene with the same setting, and
 places remember you through story flags, never through the tactical surface surviving.
 
 Pinned by the owner: combat design (see `design.md` §5 for what it must satisfy).
 Sleeping on: the five universe questions in `design.md` §6.
 
-## IMPORTANT open questions (owner-flagged, 2026-09-06)
+## STATUS UPDATE (2026-09-07)
 
-- [ ] `design.md` §10 Q9: what is a leg spatially; is a planet a leg; a leg as a scenario that can
-      change between visits.
-- [ ] `design.md` §10 Q10: can players return to a leg or region? Node map with logged jumps, a
-      line, or a tree. This is the whole of "between you find out and you arrive home." Settle
-      early; it decides authoring cost and what the lead means.
+The story pile is complete and answered (`story.md`, `critique.md`). Vocabulary changed: **scene**
+(a region of space, what DRADIS shows) and **braid** (the unidirectional node map home). "Leg"
+and "road" are retired. Ruled today: no button for signaling home (futile and fatal; once it knows
+where something is, it can simply be there); the Shadow's arrival is a hazard raised by loudness
+and fired by authored triggers, never a timer; the mutiny is a seat-swap vote; the viewscreen is
+stills plus subtitles plus two or three replies; the look is instrumentation; act one is a tutorial
+string; the crew never leaves the ship; the Shadow appears on DRADIS inside the scene; the beacon
+payload varies; the demonstration death is suffered; hailing it always gets an authored answer and
+never a conversation; hosting is a local authoritative Node process; the clock is a dev control
+for solo playtesting. IMPORTANT questions 9 and 10 are closed.
 
 ## Start of next session
 
-- [ ] Owner reads `design.md` §11 (Stations); they stopped there for the night. Fold in any quibbles.
-- [ ] Then pick one: story (the five universe questions) or combat specifics (the pinned list).
+- [ ] **Docs pass**: the rename left "story scene" meaning "beat" in older text; tidy. Then decide
+      whether `story.md` graduates from post-it status to a canon story doc, or the rulings simply
+      live in `design.md` §6 and `story.md` stays the record of how they were reached.
+- [ ] **Two Claude proposals await a ruling**: ship destruction restarts the *scene* (design.md
+      §6, demonstration death); the every-verb-on-every-object rule as formally ruled.
+- [ ] Then: **unpin combat**. The story now tells combat what it needs (the hazard, loudness as a
+      leak, the Shadow on the scope, torpedoes as a scan by other means).
 
 ## Next conversations, in the order they unblock each other
 
 1. [ ] **The five universe questions** (`design.md` §6). Owner-led. Their answers name the Shadow,
        define home, and decide what the crew can never take back.
-2. [ ] **Leg content.** What a world scene is, what a station scene is, whether away missions exist
-       (open question 6), which clock state diplomacy lives in (open question 7), how legs are
+2. [ ] **Scene content.** What a world scene is, what a station scene is, whether away missions exist
+       (open question 6), which clock state diplomacy lives in (open question 7), how scenes are
        paced against the Shadow.
 3. [ ] **Design the combat loop for real** *(pinned)*: the enemy's leaks, what each station sees on
        DRADIS, the damage model on the ship diagram, weapons and power, the cost of a mid-battle

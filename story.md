@@ -101,7 +101,7 @@
   by Operations with Command deciding what to say: they believe you, they do not, they ask for
   proof, they ask you to stay, they ask you to take someone. The outcome is a flag the place keeps
   (`design.md` §4, places remember you), which is what makes "they started broadcasting the second
-  you left" a scene that can fire on a later leg or never. The gameplay is not in the warning; it
+  you left" a scene that can fire on a later scene or never. The gameplay is not in the warning; it
   is in what the warning *costs* (time, per batch 2) and what it *leaves behind* (a flag). That is
   the same shape as every other stop, which is the point: warning is one of the verbs a stop
   offers, not a separate system.
@@ -187,7 +187,7 @@ questions, and contradictions the taping pass will have to resolve.)*
   go home in one hop, it means go home in many. *Claude's note:* that is Galactica's model, not
   Voyager's. Voyager travels continuously at warp, seventy thousand light years over decades, which
   is why it meets people constantly; Galactica jumps, discretely, dozens of times, with nothing in
-  between. The jump model is the better fit here: a jump *is* the end of a leg, the moment DRADIS
+  between. The jump model is the better fit here: a jump *is* the end of a scene, the moment DRADIS
   wipes; the Shadow does not chase you across a map, it *arrives*, which is the only interval a
   slow pursuit needs; and it settles this contradiction toward the attention answer, because if
   you hop past light trivially, calling home was never about speed. Candidate for the taping pass:
@@ -219,13 +219,13 @@ save someone, to warn someone, is a withdrawal from the lead they have on it. Th
 to make them want to stop. The thing is built to make them want to go. The campaign is the
 argument between those two, and what they can never take back is who they led it to.
 
-### The shape in legs (a sketch, not a plot)
+### The shape in scenes (a sketch, not a plot)
 
-- **Act one, Starfleet.** Two or three legs of straight exploration. Make it so. The crew learns
-  the seats. Someone says "captain." The final leg of the act is the beacon: discovery in a paused
+- **Act one, Starfleet.** Two or three scenes of straight exploration. Make it so. The crew learns
+  the seats. Someone says "captain." The final scene of the act is the beacon: discovery in a paused
   state, wonder on the viewscreen, real upside on the table. Then the arrival. Then the first
   fight or flight, and the demonstration (below).
-- **Act two, the road.** Jump after jump. Monster-of-the-week legs, authored: locals, stations,
+- **Act two, the road.** Jump after jump. Monster-of-the-week scenes, authored: locals, stations,
   rescues, warnings, trades, anomalies. The thing arrives sometimes, and sometimes does not, and
   there are stretches where the crew wonders if it lost them. Once per campaign, it does not lose
   them and it is fast.
@@ -287,13 +287,13 @@ argument between those two, and what they can never take back is who they led it
 
 ### Two IMPORTANT game questions the story raised (moved to `design.md` §10, Q9 and Q10)
 
-- Is a planet a leg, or is a leg a local region of space that can change between visits?
-- Can players return to a leg at all? Node map with logged jumps, a line, or a tree. The owner
+- Is a planet a scene, or is a scene a local region of space that can change between visits?
+- Can players return to a scene at all? Node map with logged jumps, a line, or a tree. The owner
   calls this the whole of "what happens between you find out and you arrive home." The draft's act
   two ("the road") assumed a line or a tree; the probe example assumes returns. The draft does not
   decide; the game doc will. *(Claude first claimed the "they started broadcasting the second you
   left" beat also assumed a return. **Wrong, per the owner:** if planets are scannable, the wave
-  of broadcasts is something Operations picks up on the way out, or from the next leg, or as the
+  of broadcasts is something Operations picks up on the way out, or from the next scene, or as the
   thing turning toward it. See batch 3.)*
 
 ---
@@ -349,7 +349,7 @@ placeholders in brackets. Where the treatment picks an answer the owner has not 
 
 The [ship] is an exploration vessel of a Starfleet-shaped service, crewed by professionals who
 say "captain" and mean it. Their mission is the best one anyone in the service has ever drawn: a
-beacon, ancient and artificial, in a region of space charted as empty. The first legs of the
+beacon, ancient and artificial, in a region of space charted as empty. The first scenes of the
 campaign are that mission and the small ones on the way to it. The crew learns the ship. Someone
 says "make it so."
 
@@ -383,10 +383,10 @@ about Earth.
 ### The road
 
 Home is Earth. The crew knows where it is and how far. The road is jumps, many of them, each one
-a leg: a region of space with a sky, a place, sometimes a people, sometimes nothing. Local space
-persists for the leg and is wiped at the jump. The ship persists for the campaign.
+a scene: a region of space with a sky, a place, sometimes a people, sometimes nothing. Local space
+persists for the scene and is wiped at the jump. The ship persists for the campaign.
 
-On every leg the crew can hail anything, scan anything, and shoot anything. Most things answer
+On every scene the crew can hail anything, scan anything, and shoot anything. Most things answer
 with static, rock, or gravel. The things somebody wrote answer with writing. Scanning is how the
 crew learns what it is up against and what it is passing through; hailing is how it meets people;
 shooting is how it survives the people who do not want to be met. The thing itself can be hailed,
@@ -410,7 +410,7 @@ ship jumps out, Operations catches the whole planet lighting up with broadcasts.
 to leave" situation, and it is also the trail.
 
 It follows slowly. There are stretches where the crew wonders if it lost them. Once per
-campaign, it has not, and it is fast, and there is no stop that pays enough to make that leg
+campaign, it has not, and it is fast, and there is no stop that pays enough to make that scene
 anything but a run.
 
 ### The ending
@@ -440,5 +440,5 @@ reason (the mutiny is a seat-swap vote, mechanical, decoupled from any decision)
 number (there is no lead; arrival is an illegible hazard raised by loudness and fired by authored
 triggers).
 
-Not decided, and the game doc owns them: what a leg is spatially (Q9); whether returns exist
+Not decided, and the game doc owns them: what a scene is spatially (Q9); whether returns exist
 (Q10); who sees the lead and how precisely; the ship's, crew's, and thing's names.

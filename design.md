@@ -56,7 +56,7 @@ the docs should say so when it happens.
    moment it happens.
 4. **The ship is the persistent object, not the game.** A ship diagram that every system writes to
    and every station sees part of. It is the war table. It is *not* the only surface; see §4.
-   DRADIS is its outward twin, persistent for a leg rather than a campaign, and obeys the same
+   DRADIS is its outward twin, persistent for a scene rather than a campaign, and obeys the same
    base-plus-overlays rule.
 5. **Stakes are lives, and they stay spent.** A choice that kills people leaves a mark on the ship.
    Grief is authored, never rolled (borrowed from Dispatch, see §6).
@@ -229,17 +229,22 @@ anything; in 3D every one of those becomes a camera problem while somebody is sh
 physics cost is nearly identical either way, so the savings are entirely in interface, which is
 where they are needed.
 
-**Gravity events are in bounds.** A black hole appearing mid-leg is a point mass added to the sim;
+**Gravity events are in bounds.** A black hole appearing mid-scene is a point mass added to the sim;
 every ship, torpedo, decoy and wreck curves toward it from that tick, and DRADIS draws the curves
 because that is where things go. The field itself can be rendered (a scope grid that sags toward
 the mass, returns smearing near it, a lensing ripple on arrival) for the cost of a small shader.
 It lands on every station differently, which is pillar 7 for free: Command fights the helm and
 chooses burn or slingshot, Engineering pays the power and reads tidal stress on the diagram,
 Tactical finds every solution bends, Operations gets distorted returns near the well, a place to
-hide or a place nothing can hide from. And it is a leg verb: a collapsing star offers a dive nobody
+hide or a place nothing can hide from. And it is a scene verb: a collapsing star offers a dive nobody
 else can follow you into.
 
-A 2D map of local space. **Base layer, seen by all:** where we are, the fixed sky of this leg,
+**The look is instrumentation (ruled, owner 2026-09-07).** Consoles, scopes, deck plans: the one
+visual language where the browser is the best tool on Earth, and where the cheap thing is the
+beautiful thing. The viewscreen exists to give the crew a break from staring at instruments when
+story is happening.
+
+A 2D map of local space. **Base layer, seen by all:** where we are, the fixed sky of this scene,
 planets, stars, the station we are docked at, the nebula we are hiding in. **Overlays, per
 station:** contacts, bearings, IFF, classification confidence, missile tracks, weapons solutions,
 sensor arcs, jamming, decoys, anomalies, other ships. **Interaction, per verb:** designate a
@@ -253,20 +258,32 @@ ship that is issuing the ultimatum is a contact on the scope during the fuse; th
 docked at is on the scope during the vendor run; when the fuse runs out and the clock starts, the
 same scope becomes the fight. Nothing switches surfaces.
 
-DRADIS persists for the length of a leg. The wreck you made, the mine you laid, the decoy still
-drifting, are there until the leg ends. The ship diagram persists for the length of the campaign.
-**The save is therefore two surfaces, not one:** the ship, and the local space of the current leg.
+DRADIS persists for the length of a scene. The wreck you made, the mine you laid, the decoy still
+drifting, are there until the scene ends. The ship diagram persists for the length of the campaign.
+**The save is therefore two surfaces, not one:** the ship, and the local space of the current scene.
 
-**Returning to a place is a new leg with the same setting (ruled, owner 2026-09-05).** The wipe at
-the end of a leg is absolute. Two things make a return still feel like one: the base layer is
-authored content, so the same planet looks the same because the leg says so, not because anything
+**Returning to a place is a new scene with the same setting (ruled, owner 2026-09-05).** The wipe at
+the end of a scene is absolute. Two things make a return still feel like one: the base layer is
+authored content, so the same planet looks the same because the scene says so, not because anything
 persisted; and what the place remembers about you is *story state*, not DRADIS state. If the wreck
-you left matters, the campaign carries a flag and the return leg's script puts the wreck back as
+you left matters, the campaign carries a flag and the return scene's script puts the wreck back as
 content, or has the locals mention it, or charges you for it. Places remember you the way
 Dispatch's Director remembers, through flags a script reads, never through the tactical surface
 surviving. The owner's example, extreme and correct: **that system remembers that you blew up
 one of their planets.** This is a story vector, not just a save rule; the campaign's consequences
 can live in the places you pass through and wait for you to come back.
+
+**Superseded 2026-09-07: there are no returns at all.** The braid is unidirectional (§6,
+Vocabulary). The paragraph above described what a return *would* be; the ruling now is that
+places remember you only through flags that later, different scenes read. The blown-up planet
+example still works: the *next* system you reach has heard.
+
+**The Shadow appears on DRADIS, inside the scene (ruled, owner 2026-09-07).** Claude proposed
+that it never fully enters a scene's region and only its gravity does. The owner disagreed: the
+DRADIS display and the region are the same thing, a sudden planet appearance can be made legible,
+and if something were outside DRADIS the crew could not scan, hail, or shoot it. So it arrives on
+the scope as a planet-sized object, much bigger than the ship, close enough to cause problems and
+far enough to survive, and its gravity is the first thing anyone notices.
 
 **DRADIS hides certainty, never objects (owner, 2026-09-05).** This is about what the *crew*
 can collectively know; which station sees which overlay is the asymmetry and is a separate dial.
@@ -367,25 +384,73 @@ Dispatch has a small narrative engine that transfers almost whole:
   then maybe gibberish, maybe coordinates, maybe human screams. Same for scanning and shooting it:
   the response changes over the campaign. Comms always has a reason to try again. Every answer is
   written, never improvised.
-- **Candidate rule from `story.md` batches 1 and 3, not yet ruled: every verb works on every
+- **Act one is a tutorial string, and the longer it milks Starfleet optimism the harder the bomb
+  hits (ruled, owner 2026-09-07).** At minimum: one scene for simple contact, one for pick up and
+  deliver, one for a small winnable combat, one for stepping through a CYOA text tree. Every
+  mechanic is taught before the beacon. It is almost a genre switch; on the way home it is Star
+  Trek people, terrified, contemplating their doom.
+- **Warnings are options inside hails, never a system (owner agrees, 2026-09-07, "slightly
+  confused").** Plainly: there is no "warn a planet" mechanic. Any hail can offer `<warn them not
+  to broadcast>` among its two or three replies, and what the locals do with it is the written
+  content of that scene: they believe you, they do not, they already knew, they worship it, they
+  ask you to lead it toward a rival. The variety lives in the writing, not in a mechanic.
+- **The beacon's payload varies (ruled, owner 2026-09-07).** The outcome is the same, you race
+  home; the payload changes how the crew feels about it. A cruel universe and an ancient savior
+  are different motivations. Which payload a campaign gets is a content or seed question.
+- **The hail's answer is content, and there are several (owner, 2026-09-07).** Different versions
+  get written. The rule that matters: you never have an intelligent two-way conversation with it.
+  That would be too familiar for cosmic horror.
+- **The demonstration death is suffered, not witnessed (ruled, owner 2026-09-07).** Sit still and
+  you lose. This is a prerequisite for teaching that the game is actively played and buttons must
+  be pressed; the owner's last two browser games went too long without lose conditions and played
+  themselves. That is the Chell-in-the-fire example, literally. *Claude's proposal, not ruled:*
+  ship destruction restarts the **scene**, from the ship state at scene entry, since the scene is
+  the natural save granularity and a multi-session campaign of four adults' evenings should not
+  permadeath on a physics mistake. The too-late ending has no rewind; it is the end. "Stakes stay
+  spent" is about choices, not about dying.
+- **Candidate rule from `story.md` batches 1 and 3, effectively confirmed by the owner's "you can
+  only scan, shoot, or hail things on DRADIS" (2026-09-07): every verb works on every
   object.** Anything on DRADIS can be hailed, scanned, or shot. Unauthored objects give a standard
   answer (static, rock, gravel); authored objects give a written one. One format, the difference is
   whether someone wrote it, which is Dispatch's spine-and-filler shape applied to the sky.
 
+### Vocabulary (ruled, owner 2026-09-07): a braid of scenes
+
+The owner hated the earlier terms ("leg," "road"), so they are retired and renamed throughout.
+
+- **A scene is a region of space.** It is what DRADIS shows: ships, stations, planets, comets
+  maybe, alien ships. A planet does not need to be huge on screen to read as a planet; it needs to
+  be much bigger than whatever represents us. The scene and the DRADIS display are the same thing.
+  **Only things on DRADIS can be scanned, hailed, or shot**; if something is not on DRADIS, the
+  crew has no way to know it exists.
+- **The braid is the campaign's node map.** Unidirectional, here to home, with forks and choices
+  on the way. Some scenes are authored (collapsed into single bridge nodes the braid must pass
+  through, or placed; open which), some are drawn at random from a pool. **You cannot go
+  backwards**, because that would force the game to hold scene state and invent reasons to
+  return. Every scene change is a jump, so the braid is not a literal depiction of where the ship
+  is; it is a node map.
+- This answers open questions 9 and 10 (§10). The wipe-at-scene-end rule stands and is now
+  free: nothing is ever revisited. "Places remember you" survives as story flags that later
+  scenes read.
+- **A beat** is a story moment inside a scene (Dispatch's word). Where this document says "story
+  scene" in older text it means a beat; the docs pass will tidy that.
+
+*(Earlier version, kept for the reasoning; "leg" renamed to "scene" mechanically:)*
+
 ### What a campaign is, mechanically (ruled, owner 2026-09-05)
 
-A campaign is a sequence of **legs**. A leg is: transit, then an arrival (a world, a station, an
+A campaign is a sequence of **scenes**. A scene is: transit, then an arrival (a world, a station, an
 encounter, or nothing), then zero or more scenes in a paused clock state, then possibly combat,
-then the next leg. The save is the ship diagram plus the current leg's local space on DRADIS;
-whatever the leg did to the ship is still there next session, and whatever you did to the sky
-around you is there until the leg ends. Sessions are a few legs long. A campaign is many sessions.
+then the next scene. The save is the ship diagram plus the current scene's local space on DRADIS;
+whatever the scene did to the ship is still there next session, and whatever you did to the sky
+around you is there until the scene ends. Sessions are a few scenes long. A campaign is many sessions.
 
 ### Campaign shapes, and what each does to the enemy-scale question
 
 Enemy scale (open question 4) sat unanswered because it is not a combat question, it is a
 universe question. Four shapes were weighed, with what each implies:
 
-| Shape | Source | What a leg is | What the enemy is |
+| Shape | Source | What a scene is | What the enemy is |
 |---|---|---|---|
 | **The Chase** | Galactica | Another jump ahead of the same pursuer; pressure is distance versus their gain on you | One faction, mostly one hunter at a time, fleets only at set pieces. Fights are duels against a familiar enemy that escalates |
 | **The Road** | Voyager | A corridor of alien territories, each a chapter with its own people, rules, and grudges | Whoever lives here. **Enemy scale becomes a faction trait, not a global rule:** one people fight in swarms of leaky little ships, another in one silent battleship |
@@ -400,16 +465,16 @@ filler). And it lets the same combat engine express two very different fights, t
 classify fast and the duel you must infer slowly, without two combat engines.
 
 **The shape of the serial (owner).** Think Star Trek or Stargate SG-1 and Atlantis: a serialized
-story with peaks and troughs in focus, and monster-of-the-week episodes that are simply a leg or a
-few legs, authored. **The central tension of the campaign:** the Shadow is something truly
+story with peaks and troughs in focus, and monster-of-the-week episodes that are simply a scene or a
+few scenes, authored. **The central tension of the campaign:** the Shadow is something truly
 terrifying, so the crew is motivated to haul ass; the world is built to make them want to slow
-down. Every leg is a small argument between those two.
+down. Every scene is a small argument between those two.
 
 **What you can do is derived from where you are and who else is there (owner).** Generally
-speaking, the verbs available on a leg come from the arrival: this station sells these things,
+speaking, the verbs available on a scene come from the arrival: this station sells these things,
 this people will talk about these subjects, this nebula lets you hide. The exceptions are the
 initiatives (§3), which travel with the crew and are available wherever their own rules say. This
-is the rule that keeps the campaign authorable: a leg is content, and content declares its verbs.
+is the rule that keeps the campaign authorable: a scene is content, and content declares its verbs.
 
 ### Questions the universe has to answer that the game cares about (owner-led)
 
@@ -464,6 +529,14 @@ battle; nothing is resolved ahead of the humans. What it buys: a bug at minute t
 be replayed instead of guessed at, and a recorded session is an after-action replay from any
 station's point of view, or from the god view the crew never had.
 
+**The clock is a dev control (2026-09-07).** The host can pause the clock by hand, step it, and
+run it slow. Same sim, same everything; it just does not tick until told. This is how the owner
+playtests alone without holding four screens in real time: play at your own pace with the clock
+stopped between actions. It tests every mechanic, slice, script, and screen. It cannot test
+*pressure*, because pressure is four people; for that, friends, or Claude at three stations in
+three windows during a playtest, pressing buttons at human speed. Nobody builds a turn-based
+version of the game to test it. Idle Civ's pause and fast-forward as player controls, again.
+
 **Testing.** Two layers. *Scripted crews:* seed 41, at tick 120 Tactical designates contact 3, at
 tick 140 Engineering diverts power to shields; assert on each station's slice at each moment. Runs
 in Node in milliseconds and is where the asymmetry rules are pinned as failing tests. *Real
@@ -482,10 +555,13 @@ that configuration is *load*: four full clients, four scopes, four sets of effec
 which is a performance-budget item for the first spike. The owner's ruling stands: real-time
 asymmetry is never sacrificed; scale back story before that.
 
-**Hosting is deferred.** Because the sim is pure, it can run on a server or in the host's browser
-tab with the other three connecting over WebRTC and a tiny signaling service (Artemis's own model:
-one copy is the server). A hosted server buys persistence across sessions. Decide with eyes on a
-spike.
+**Hosting: an authoritative server process, run locally for a long time (Claude's call, owner
+delegated 2026-09-07).** The sim runs in a Node process that owns the clock and the slices;
+clients connect over WebSockets. For now that process runs on the owner's machine and friends
+connect to it (or to a tunnel); the same process deploys to a small hosted box whenever "online"
+becomes real, with persistence for free. Peer hosting in a browser tab was considered and set
+aside: WebRTC between four homes needs a relay server anyway, so it saves less than it looks.
+The sim stays a pure module regardless, for tests and replays.
 
 **What the browser does that people assume it does not** (the ceiling, not proposals): phones and
 tablets join by code and become stations; WebSockets or WebRTC for real-time play; three.js with
@@ -514,8 +590,8 @@ Named now so they can be spotted later.
   the two base surfaces every station sees (§4). What the drift vector was actually guarding
   against survives: the sibling projects found their identity in a map of *territory*, ground to
   hold, take, and grow across. This game has no territory. Local space is a tactical surface for
-  one leg, wiped at the next; the ship is the only thing you keep. If a sector-scale map appears
-  for choosing the next leg, it is a campaign menu, not a board you win on.
+  one scene, wiped at the next; the ship is the only thing you keep. If a sector-scale map appears
+  for choosing the next scene, it is a campaign menu, not a board you win on.
 
 ---
 
@@ -534,9 +610,11 @@ Named now so they can be spotted later.
    numbers on the ship diagram, never as humans at stations.
 4. ~~**Enemy scale.**~~ **Answered 2026-09-05** by the campaign shape (§6): scale is a faction
    trait, not a global rule. Locals vary; the Shadow is always a duel.
-5. **Campaign persistence.** Partly answered by the leg model (§6): the ship diagram is the save
-   file and persists across sessions. Still open: whether a campaign is bound to one crew, and
-   whether drop-in at a seat is allowed mid-campaign.
+5. **Campaign persistence.** Partly answered by the scene model (§6): the ship diagram is the save
+   file and persists across sessions. The mutiny (§3) gives seats a rule for changing hands.
+   Still open: whether a campaign is bound to one crew, and whether drop-in at a seat is allowed
+   mid-campaign. The owner did not react to "sessions are one or two scenes that end cleanly"
+   beyond hating the old vocabulary; session length is still open.
 6. ~~**Do worlds ever involve leaving the ship?**~~ **Answered 2026-09-07:** no. The crew never
    leaves the ship; the road home is the most important thing any human has ever had to do. If
    the ship ever has a fleet or small craft, they deploy as a unit, and no human player ever sees
@@ -547,15 +625,19 @@ Named now so they can be spotted later.
    alien, a Starfleet-parody frame, a road home with a Shadow behind. The five structural questions
    the game needs answered are in §6; `story.md` carries the pile and a first taping-pass draft.
 
-9. **IMPORTANT — What is a leg, spatially? Is a planet a leg?** *(owner, 2026-09-06)* The owner's
-   instinct: a leg is a **local region of space**, scaled so a planet is big but you do not fall
-   into it and die in the physics sim. That makes a leg less a place and more a **scenario that
+9. ~~**IMPORTANT — What is a scene, spatially? Is a planet a scene?**~~ **Answered 2026-09-07:**
+   a scene is a region of space, the thing DRADIS shows, containing planets and ships and whatever
+   else; a planet is an object in a scene. See §6, Vocabulary. *(Original question follows.)* *(owner, 2026-09-06)* The owner's
+   instinct: a scene is a **local region of space**, scaled so a planet is big but you do not fall
+   into it and die in the physics sim. That makes a scene less a place and more a **scenario that
    can change**: first visit, a planet and a probe; something destroys the probe while you are
    there; on a return the probe is still dead, or gone, or there is a surprise new one. Note that
    this presumes returns exist, which is question 10. It also bears on the planar sim (§4): scale
    is a design number, chosen for legibility and survivable gravity, not realism.
 
-10. **IMPORTANT — Can players return to a leg or region?** *(owner, 2026-09-06)* A game-mechanism
+10. ~~**IMPORTANT — Can players return to a scene or region?**~~ **Answered 2026-09-07: no.** The
+    campaign is a braid: unidirectional, forks and choices, authored bridge nodes plus a random
+    pool, every scene change a jump. See §6, Vocabulary. *(Original question follows.)* *(owner, 2026-09-06)* A game-mechanism
     pillar that needs to settle early, because it *is* the whole of "what happens between you find
     out and you arrive home." Three shapes:
     - **Return allowed, freeform:** a node map you explore; jumps you have made are logged and you
@@ -564,9 +646,9 @@ Named now so they can be spotted later.
       write.
     - **No return, a tree:** each choice flows downward into branching possibilities; you never
       go back, but two crews walk different roads.
-    The earlier ruling in §4 (returning to a place is a new leg with the same setting, and places
+    The earlier ruling in §4 (returning to a place is a new scene with the same setting, and places
     remember you through story flags) describes what a return *is* if returns exist; it does not
-    decide whether they do. Whichever shape wins, the wipe-at-leg-end rule and the flags rule both
+    decide whether they do. Whichever shape wins, the wipe-at-scene-end rule and the flags rule both
     survive. What changes is authoring cost, the meaning of the lead (the distance between you and
     the Shadow: a node map has to answer "does it follow you back?"), and whether the campaign is a
     road or a territory (§9's drift vector wants a road).

@@ -35,8 +35,8 @@ Never leave the ship. Never talk to it. Never signal home. Each is well justifie
 risk a campaign defined by refusals. The counterweight has to be that the positive verbs are big
 and frequent: scan, hail, trade, rescue, fight locals, use the beacon's knowledge. The treatment
 chose a payload (a better jump drive) partly for this reason: the crew is carrying something
-worth the road, not just fleeing down it. **Recommendation:** every leg offers at least one thing
-the crew *wants* to do, never only things it must avoid. Audit the leg list for this once it
+worth the road, not just fleeing down it. **Recommendation:** every scene offers at least one thing
+the crew *wants* to do, never only things it must avoid. Audit the scene list for this once it
 exists.
 
 ### 1.3 Warning people will get repetitive unless the locals are not all the same
@@ -50,7 +50,7 @@ scene about something else, and what the locals do with it is the scene.
 
 ### 1.4 Act one has to teach combat before combat matters, and the treatment forgot to
 
-The first few legs are straight Starfleet and the beacon leg is quiet by design. If the first real
+The first few scenes are straight Starfleet and the beacon scene is quiet by design. If the first real
 fight is against the thing, the crew learns four stations under a threat they cannot beat and
 were told not to shoot. **Recommendation:** an ordinary fight in act one, against an ordinary
 alien, before the beacon. It teaches the loop, it establishes that the fancy battle system works
@@ -84,15 +84,15 @@ is not a story problem. A campaign that needs the same four people across many e
 scheduling problem of a tabletop campaign, which is the reason most tabletop campaigns die.
 `design.md` open question 5 (persistence, drop-in) is therefore not a detail. **Recommendation:**
 decide early that a seat can be taken by a different human, or combined, mid-campaign, and that a
-session is one or two legs that end cleanly. The story should make crew turnover *diegetic* if
+session is one or two scenes that end cleanly. The story should make crew turnover *diegetic* if
 possible: people aboard the ship rotate through the bridge. This also softens "the captain is the
 captain" into "whoever is in the chair tonight," which the mutiny thread could use.
 
 ### 1.8 Scale on the scope
 
-A leg is a region scaled so a planet is big but survivable (Q9). The thing is planet-sized and
-appears *in* that region. If it arrives inside the leg's frame every time, either it is close
-enough to kill or the scale is a lie. **Recommendation:** it never fully enters a leg's region. It
+A scene is a region scaled so a planet is big but survivable (Q9). The thing is planet-sized and
+appears *in* that region. If it arrives inside the scene's frame every time, either it is close
+enough to kill or the scale is a lie. **Recommendation:** it never fully enters a scene's region. It
 appears at the edge, or beyond it, and its *gravity* is what enters: the sagging grid, the bent
 tracks, the wrong readings. That keeps it on DRADIS (the owner's requirement), keeps the physics
 honest, and makes the gravity event from `design.md` §4 the thing's signature rather than a
@@ -236,6 +236,28 @@ the first real playtest finds what the tests did not.
   it never touches the sim and never occurs with four humans; in the solo configuration the
   frozen windows are the empty seats. Spike the catch-up. Recorded in `design.md` §8.
 - **2.8, Discord Activities:** "awesome." On the spike list.
+
+## Owner's responses, round two (2026-09-07)
+
+- **1.4, act one fight:** yes, and more: act one is a tutorial string (contact, deliver, small
+  winnable combat, CYOA tree) that milks Starfleet optimism so the bomb hits harder.
+- **1.3, warnings:** agreed, slightly confused; clarified in `design.md` §6 as "an option inside
+  any hail, never a system."
+- **1.8, scale:** disagreed. The Shadow appears on DRADIS, inside the scene; the scope and the
+  region are the same thing; you can only act on what is on DRADIS. Recorded in §4.
+- **1.7, sessions:** the vocabulary was hated and replaced. The campaign is a **braid of scenes**:
+  unidirectional, forks, authored bridge nodes and a random pool, no going back, every change a
+  jump. Closes open questions 9 and 10. Session length itself is still open.
+- **2.1, the look:** instrumentation, ruled; the viewscreen is the break from it.
+- **2.4, hosting:** delegated to Claude; an authoritative Node process, run locally for a long
+  time. Recorded in §8.
+- **Treatment choices:** the beacon payload *varies* (cruel universe or ancient savior, same race
+  home); the demonstration death is *suffered*, because the owner's last two games lacked lose
+  conditions for too long; the hail's answer is content with several versions, and never a
+  two-way conversation.
+- **Playtesting alone:** the owner asked whether the madman configuration is the only way, or
+  whether the game should be turn-based for testing. Neither: the clock becomes a dev control
+  (pause, step, slow), and Claude can crew three stations during a playtest. Recorded in §8.
 
 ## 3. The two things to decide before anything else
 
