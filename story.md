@@ -336,3 +336,102 @@ argument between those two, and what they can never take back is who they led it
 - The ending's variants. Ahead of it is a win; too late is a loss; whether there is a third,
   something you do with the beacon's knowledge, is the owner's to decide.
 - Every name. The ship, the crew, the dead civilization, the thing. Especially the thing.
+
+---
+
+## Treatment, draft 2 (Claude, September 2026, not law)
+
+*(The pile and the taping pass rewritten as one story that makes sense end to end. Names are
+placeholders in brackets. Where the treatment picks an answer the owner has not ruled, it says
+"chosen here" so the choice is visible and reversible. Critique lives in `critique.md`.)*
+
+### The premise
+
+The [ship] is an exploration vessel of a Starfleet-shaped service, crewed by professionals who
+say "captain" and mean it. Their mission is the best one anyone in the service has ever drawn: a
+beacon, ancient and artificial, in a region of space charted as empty. The first legs of the
+campaign are that mission and the small ones on the way to it. The crew learns the ship. Someone
+says "make it so."
+
+The beacon is real. It is what it says on the tin: a record left by a people who are gone,
+carrying something worth crossing a galaxy for. *Chosen here:* its payload is knowledge with a
+practical edge, equations that make the ship's own jump drive better than it was built to be, so
+that what the crew carries home is both a reason to get there and the means. It is also, unread
+until much later, a warning.
+
+While the crew is still looking at it, something arrives. On DRADIS it is a planet: a base-layer
+object where no base-layer object should be, close enough that its gravity bends the scope, far
+enough that the ship survives noticing it. Sensors disagree with each other about it. It has
+biology, or something that reads as biology. It has a size, several sizes. The region is empty
+because of it. The beacon's builders found it, and it found them, and their record is the last
+thing they made.
+
+### The rule
+
+It comes to what it notices. A broadcast draws it. A jump leaves a wake it can read. Sitting dark
+and still is the one thing that makes it lose you, and sitting dark and still is the one thing a
+crew trying to get home cannot afford for long.
+
+Calling home is therefore not a hard choice. It is unthinkable, and the crew decides so, on the
+ship, in a scene, early. The decision is marked on the hull, in whatever form the ship diagram
+gives it: a transmitter pulled, a compartment sealed. The game never asks again. But someone
+aboard, one of the many people the four seats stand for, does not agree, and that disagreement is
+the campaign's standing initiative. The mutiny button has one reason to exist and it is "signal
+Earth." The players can start that fight or put it down. Its outcome is about the ship, never
+about Earth.
+
+### The road
+
+Home is Earth. The crew knows where it is and how far. The road is jumps, many of them, each one
+a leg: a region of space with a sky, a place, sometimes a people, sometimes nothing. Local space
+persists for the leg and is wiped at the jump. The ship persists for the campaign.
+
+On every leg the crew can hail anything, scan anything, and shoot anything. Most things answer
+with static, rock, or gravel. The things somebody wrote answer with writing. Scanning is how the
+crew learns what it is up against and what it is passing through; hailing is how it meets people;
+shooting is how it survives the people who do not want to be met. The thing itself can be hailed,
+scanned, and shot. Each produces an authored answer that is an answer without being a
+conversation. *Chosen here:* hail it and it sends back the last thing you transmitted, later, from
+closer. Scan it and the readings never resolve. Shoot it and a torpedo does something to it that
+is more informative than harmful, and Operations learns one true thing.
+
+The world along the road is built to make the crew want to stop. Stations that sell what the ship
+needs. People who need what the ship can do. Places worth scanning. Locals who know something
+about the dark, or worship it, or want to point it at their neighbors. Every stop pays, in
+supplies, in allies, in knowledge of the thing, in story, and every stop costs the same currency:
+the lead. The lead is how far ahead of it the crew is. Stops spend it. Running dark buys it. It is
+never shown as a clean number. Operations reads it off gravity waves and wrongness in the sky, and
+the crew argues about whether it is closer.
+
+The crew will want to warn people. Warning is a hail: a conversation where the locals believe you
+or do not, ask for proof, ask you to stay, ask you to take someone, or ask you, politely, to lead
+it somewhere else. What the warning leaves behind is a flag the place keeps. Sometimes, as the
+ship jumps out, Operations catches the whole planet lighting up with broadcasts. That is a "time
+to leave" situation, and it is also the trail.
+
+It follows slowly. There are stretches where the crew wonders if it lost them. Once per
+campaign, it has not, and it is fast, and there is no stop that pays enough to make that leg
+anything but a run.
+
+### The ending
+
+The road ends at Earth. The trail comes due first: the places the crew stopped, the people it
+warned, the things it led the dark to. Arrive ahead of it and the campaign is won, and what the
+crew carries makes the winning mean something. Arrive too late and the failure is a place on
+DRADIS: a base-layer object where Earth should be, and something else beside it. *Left open:* a
+third ending, in which the beacon's knowledge is used for something other than getting home.
+
+### What the treatment holds fixed and what it does not
+
+Fixed by the owner: the predator is a planet; it is unknowable past the point the story demands;
+you never shake hands; the opening is straight Starfleet; the inciting mission is the coolest ever;
+signaling home is ruled out mechanically; the pursuit is slow with one fast beat; stops must pay;
+the crew never leaves the ship; planets are scannable; the thing can be shot; an extinction event
+arrived at too late is the bad ending.
+
+Chosen here, reversible: the beacon's payload; the hail's answer; the refusal belongs to the
+crew; the demonstration is witnessed; the mutiny's reason; the lead as an unshown number read
+through Operations; the region being empty because of it.
+
+Not decided, and the game doc owns them: what a leg is spatially (Q9); whether returns exist
+(Q10); who sees the lead and how precisely; the ship's, crew's, and thing's names.
