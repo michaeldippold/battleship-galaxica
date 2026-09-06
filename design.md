@@ -537,6 +537,14 @@ stopped between actions. It tests every mechanic, slice, script, and screen. It 
 three windows during a playtest, pressing buttons at human speed. Nobody builds a turn-based
 version of the game to test it. Idle Civ's pause and fast-forward as player controls, again.
 
+**Four-handed is still the owner's preferred way to playtest (2026-09-07), and it is supported
+at any clock speed.** Four windows tiled and visible, real time, is the load-budget spike. The
+dev clock is a dial beside it, not a replacement: four-handed at half speed is still four-handed
+and still real time. And the question "is it fun at four" has a measurable half: **clicks per
+station per minute** comes free from the input log that replays already need. The log of one
+person's madman sessions says whether four humans would have enough to do and whether one human
+has too much, without anyone guessing.
+
 **Testing.** Two layers. *Scripted crews:* seed 41, at tick 120 Tactical designates contact 3, at
 tick 140 Engineering diverts power to shields; assert on each station's slice at each moment. Runs
 in Node in milliseconds and is where the asymmetry rules are pinned as failing tests. *Real
