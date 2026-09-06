@@ -80,6 +80,49 @@
 
 ---
 
+## Batch 2 — stray thoughts
+
+- The desire to warn people to be urgently and cosmically quiet will be a noble one, but **every
+  time you stop** for supplies, to refuel, to warn someone, to pick someone up and save them,
+  **you give the horror more time to catch up.**
+- The owner has no idea how to make "you want to warn people on a planet" into gameplay, but bets
+  it can be done.
+- It also gives a lore excuse for the main crew to kinda never leave the ship: the race home is
+  the most important thing any human has ever needed to do.
+- **The bad version:** an extinction event you arrive at too late. Just in time to see that you
+  already failed.
+
+---
+
+## Claude's margin notes on batch 2
+
+- **Warning people is a hail, and a hail is a Dispatch script.** The legibility aside in batch 1
+  already proposes that anything on the map can be hailed. A warning is a conversation tree owned
+  by Operations with Command deciding what to say: they believe you, they do not, they ask for
+  proof, they ask you to stay, they ask you to take someone. The outcome is a flag the place keeps
+  (`design.md` §4, places remember you), which is what makes "they started broadcasting the second
+  you left" a scene that can fire on a later leg or never. The gameplay is not in the warning; it
+  is in what the warning *costs* (time, per batch 2) and what it *leaves behind* (a flag). That is
+  the same shape as every other stop, which is the point: warning is one of the verbs a stop
+  offers, not a separate system.
+- **"Never leave the ship" now has a reason.** `design.md` open question 6 asked whether worlds
+  ever involve leaving the ship, and flagged the constraint as a possible leftover from the board
+  game. This gives it a story reason instead: nobody gets off because the ship cannot wait. Still
+  compatible with an away party reported over radio, if one is ever wanted; the crew at the
+  stations stays where it is either way. Candidate answer to question 6.
+- **Arriving too late is a legible ending, not a hidden score.** Dispatch rejected a master morale
+  scalar because it makes losses illegible. A dead Earth is the opposite: the failure is a place
+  you can see on DRADIS. Whether the campaign can end that way, and what decides it (the trail
+  the crew left, per the candidate answer to question 5), is a taping-pass question. Worth noting
+  that it makes the *lead*, the distance between you and the thing, the campaign's one number, and
+  every stop a withdrawal from it.
+- **Contradiction to hold, not resolve yet:** "we WANT people to stop" (batch 1) and "every stop
+  gives it time" (batch 2) are the same tension the game doc already names (the Shadow makes you
+  haul ass, the world makes you slow down). Not a contradiction in the design; a contradiction the
+  *crew* is meant to feel. The taping pass should make sure the story never resolves it for them.
+
+---
+
 ## Claude's margin notes on batch 1
 
 *(Not rulings. Three kinds: collisions with `design.md`, candidate answers to the five universe
