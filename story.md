@@ -434,7 +434,8 @@ empty because of it.
 
 **Struck by the owner, 2026-09-07,** and re-ruled in `design.md` §3 and §6: the hail's single
 answer (it evolves: nothing, gibberish, coordinates, screams); the refusal as a scene marked on
-the hull (it is a norm, not a lockout; signaling is a warned calculated risk); the mutiny's story
+the hull (there is no button: a jump beats any signal, so it is futile, and the burst lets the
+thing triangulate Earth and simply be there, so it is fatal; the story outlaws it); the mutiny's story
 reason (the mutiny is a seat-swap vote, mechanical, decoupled from any decision); the lead as a
 number (there is no lead; arrival is an illegible hazard raised by loudness and fired by authored
 triggers).

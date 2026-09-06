@@ -64,7 +64,8 @@ Sleeping on: the five universe questions in `design.md` §6.
 4. [ ] **The diagram's layer model**: which layers exist, which station sees which.
 5. [ ] **Campaign persistence** (open question 5): one crew per campaign, drop-in at a seat, or both.
 6. [ ] **First spike candidates** (when code starts): (a) four browser windows on one live tick loop
-       with per-station slices, including the throttled-window catch-up (critique 2.3), (b) an SVG
+       with per-station slices, including the four-visible-windows load budget (critique 2.3, as
+       corrected: the madman tiles, not tabs), (b) an SVG
        ship diagram with layers, (c) a DRADIS scope, (d) **Discord Activities**: run the client as
        an embedded app in a voice channel so the channel is the table. Owner: "awesome." Verify
        the Embedded App SDK constraints and distribution rules before betting on it. Pick the one

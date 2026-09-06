@@ -154,9 +154,9 @@ initiative resolves it is open information. **The game never assigns hidden role
 enough of the crew agrees, the proposer swaps seats with Command and is the captain. That is the
 whole rule. It is the one initiative that is about the seats themselves, and it is also how a
 seat changes hands mid-campaign without a lobby: the game has a rule for who is in the chair.
-*Claude's recommendation, pending the owner:* keep it decoupled from any particular decision.
-Signaling home is a warned decision any captain can make (§6); the mutiny matters to it only the
-way it matters to everything, someone else is in the chair now.
+Nothing hangs off it: no decision is attached to the mutiny, and signaling home is not a
+decision at all (§6, there is no button). The mutiny matters the way a new captain matters,
+someone else is in the chair now.
 
 ---
 
@@ -353,10 +353,16 @@ Dispatch has a small narrative engine that transfers almost whole:
   planet and it arrives, because someone did something they should not have. A crew that starts a
   stopwatch should see no pattern. Random arrivals are filler; authored ones are the spine. The
   crew never sees the roll; it always sees what it did that was loud.
-- **Signaling home is a warned decision, never a lockout (owner, 2026-09-07).** The game spells
-  out the danger in no uncertain terms, and then any captain may do it as a calculated risk. The
-  crew's refusal is a norm it holds, not a wall the game builds. The consequence arrives at the
-  end of the road, and it was told.
+- ~~**Signaling home is a warned decision, never a lockout.**~~ **Superseded the same day.
+  There is no button (ruled, owner 2026-09-07).** In this universe a jump beats any signal, so a
+  burst toward Earth warns nobody; it is a directional transmission the thing can triangulate,
+  and **once it knows where something is, it can simply be there.** A crew that pressed it would
+  lose the game at that moment and not find out until many jumps later, which makes the rest of
+  the campaign pointless: a story cul-de-sac. So the story outlaws it and the game has no control
+  for it. You drive home one jump at a time, as quietly as you can. Being loud in general remains
+  a calculated risk, because that only tells it where *you* are; pointing at Earth is the one
+  thing that is forbidden outright. The game still spells out why, in no uncertain terms, so the
+  absence of the button is a scene and not a mystery.
 - **Hailing the Shadow is always allowed, and the answer evolves (owner, 2026-09-07).** Nothing,
   then maybe gibberish, maybe coordinates, maybe human screams. Same for scanning and shooting it:
   the response changes over the campaign. Comms always has a reason to try again. Every answer is
@@ -465,14 +471,16 @@ browsers:* four windows join a table and the agent clicks the actual buttons. Th
 a mechanical invariant: "Tactical's slice never contains the enemy's true position while Operations
 has not localized it."
 
-**Background-window throttling does not touch the pillar (2026-09-07).** Browsers throttle
-drawing and timers in windows that are not in front. This never touches the simulation, which
-the server owns, and it never occurs in the intended four-person configuration, where every
-station has a face in front of it. In the one-human-four-windows configuration the frozen
-windows are the seats nobody is sitting in, and the cue they fail to give is the shout the
-missing human would have given. What it needs is a spike so a window catches up the instant it
-is fronted, and a client tick in a Worker so a hidden station never falls behind on state. The
-owner's ruling: real-time asymmetry is never sacrificed to this; scale back story before that.
+**Background-window throttling does not touch the pillar (2026-09-07, corrected the same
+day).** Browsers throttle drawing and timers only in windows that are hidden or fully covered.
+The simulation is never affected, because the server owns it. In the intended four-person
+configuration every station has a face in front of it. In the **one-human-four-windows
+configuration the windows are tiled and all visible**: the madman is not tabbing, they are
+watching all four and clicking between them at an insane pace, doing four people's work. Visible
+windows run at full rate, so nothing is throttled and nothing needs catching up. The real cost of
+that configuration is *load*: four full clients, four scopes, four sets of effects on one machine,
+which is a performance-budget item for the first spike. The owner's ruling stands: real-time
+asymmetry is never sacrificed; scale back story before that.
 
 **Hosting is deferred.** Because the sim is pure, it can run on a server or in the host's browser
 tab with the other three connecting over WebRTC and a tiny signaling service (Artemis's own model:
@@ -529,7 +537,10 @@ Named now so they can be spotted later.
 5. **Campaign persistence.** Partly answered by the leg model (§6): the ship diagram is the save
    file and persists across sessions. Still open: whether a campaign is bound to one crew, and
    whether drop-in at a seat is allowed mid-campaign.
-6. **Do worlds ever involve leaving the ship?** Flagged in §6.
+6. ~~**Do worlds ever involve leaving the ship?**~~ **Answered 2026-09-07:** no. The crew never
+   leaves the ship; the road home is the most important thing any human has ever had to do. If
+   the ship ever has a fleet or small craft, they deploy as a unit, and no human player ever sees
+   a spaceship HUD where they can fly around.
 7. **Which clock state is diplomacy?** Paused with a fuse feels right for ultimatums; paused for
    negotiation. Could all be running. Not ruled.
 8. **Story.** Separate ideation, owner-led. The game docs assume: one human ship, everyone else is
