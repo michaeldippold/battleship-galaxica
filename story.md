@@ -429,9 +429,15 @@ signaling home is ruled out mechanically; the pursuit is slow with one fast beat
 the crew never leaves the ship; planets are scannable; the thing can be shot; an extinction event
 arrived at too late is the bad ending.
 
-Chosen here, reversible: the beacon's payload; the hail's answer; the refusal belongs to the
-crew; the demonstration is witnessed; the mutiny's reason; the lead as an unshown number read
-through Operations; the region being empty because of it.
+Chosen here, reversible: the beacon's payload; the demonstration is witnessed; the region being
+empty because of it.
+
+**Struck by the owner, 2026-09-07,** and re-ruled in `design.md` §3 and §6: the hail's single
+answer (it evolves: nothing, gibberish, coordinates, screams); the refusal as a scene marked on
+the hull (it is a norm, not a lockout; signaling is a warned calculated risk); the mutiny's story
+reason (the mutiny is a seat-swap vote, mechanical, decoupled from any decision); the lead as a
+number (there is no lead; arrival is an illegible hazard raised by loudness and fired by authored
+triggers).
 
 Not decided, and the game doc owns them: what a leg is spatially (Q9); whether returns exist
 (Q10); who sees the lead and how precisely; the ship's, crew's, and thing's names.

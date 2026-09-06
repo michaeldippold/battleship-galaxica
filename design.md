@@ -150,6 +150,14 @@ the initiator and whose audience is nobody until it resolves. The only rule each
 is **which inputs it accepts**: mutiny is legal while docked; firing torpedoes is not. Once an
 initiative resolves it is open information. **The game never assigns hidden roles** (see §9).
 
+**The mutiny is a seat mechanic, not a story (owner, 2026-09-07).** One player proposes; if
+enough of the crew agrees, the proposer swaps seats with Command and is the captain. That is the
+whole rule. It is the one initiative that is about the seats themselves, and it is also how a
+seat changes hands mid-campaign without a lobby: the game has a rule for who is in the chair.
+*Claude's recommendation, pending the owner:* keep it decoupled from any particular decision.
+Signaling home is a warned decision any captain can make (§6); the mutiny matters to it only the
+way it matters to everything, someone else is in the chair now.
+
 ---
 
 ## 4. The three surfaces: two diagrams and a viewscreen
@@ -185,6 +193,19 @@ as they are scanned, filled in compartment by compartment.
 surfaces.
 
 ### The viewscreen (shared, always or by circumstance)
+
+**How the game talks to you (ruled, owner 2026-09-07).** No animation, no voice lines. Evocative
+still images, a smidge more detailed than Project Zomboid's television broadcasts (a small
+picture and lines of text; the text carries it), and **subtitles**: written text displayed in real
+time, or in a scroll box that can be reread. `Planet Whatever: [You are welcome here and cleared
+to dock. Whatever out.]` or `[../....//./././.aasdd...]` or `[Lower shields and prepare to be
+boarded.]` To the extent the crew ever "talks" to anything, it picks from two or three replies:
+`<tell them about the thing>`, `<tell them they must stop broadcasting>`, `<warn them not to
+contact you>`. That is the Choose Your Own Adventure. Put it on everyone's screen with time to
+debate and a story scene becomes an event like a combat; put it on a fuse and watch them
+scramble. A fuzzy, permanently unintelligible audio cue may exist someday and can be tabled
+forever. This is Dispatch's caller thread on a bigger screen, and it is the cheapest thing the
+browser does.
 
 Faces, hails, ultimatums, the docking menu, the after-action review. **Truly shared (ruled):**
 whatever is on it is the same on every station's screen; whether it is present all the time or
@@ -326,6 +347,20 @@ Dispatch has a small narrative engine that transfers almost whole:
 - **Combat outcomes as triggers.** "The enemy cruiser survived" is a trigger the way "district
   fell" is in Dispatch.
 - **Scripts can write to the ship diagram.** A story consequence becomes a mark on the hull.
+- **The Shadow's arrival is a hazard, not a timer (owner, 2026-09-07).** There is no countdown
+  and no visible lead. Arrival is a low, illegible chance that rises with *loudness* (broadcasts,
+  jump wakes, anything near you being loud), plus authored triggers: take the wrong path on a
+  planet and it arrives, because someone did something they should not have. A crew that starts a
+  stopwatch should see no pattern. Random arrivals are filler; authored ones are the spine. The
+  crew never sees the roll; it always sees what it did that was loud.
+- **Signaling home is a warned decision, never a lockout (owner, 2026-09-07).** The game spells
+  out the danger in no uncertain terms, and then any captain may do it as a calculated risk. The
+  crew's refusal is a norm it holds, not a wall the game builds. The consequence arrives at the
+  end of the road, and it was told.
+- **Hailing the Shadow is always allowed, and the answer evolves (owner, 2026-09-07).** Nothing,
+  then maybe gibberish, maybe coordinates, maybe human screams. Same for scanning and shooting it:
+  the response changes over the campaign. Comms always has a reason to try again. Every answer is
+  written, never improvised.
 - **Candidate rule from `story.md` batches 1 and 3, not yet ruled: every verb works on every
   object.** Anything on DRADIS can be hailed, scanned, or shot. Unauthored objects give a standard
   answer (static, rock, gravel); authored objects give a written one. One format, the difference is
@@ -429,6 +464,15 @@ in Node in milliseconds and is where the asymmetry rules are pinned as failing t
 browsers:* four windows join a table and the agent clicks the actual buttons. The asymmetry becomes
 a mechanical invariant: "Tactical's slice never contains the enemy's true position while Operations
 has not localized it."
+
+**Background-window throttling does not touch the pillar (2026-09-07).** Browsers throttle
+drawing and timers in windows that are not in front. This never touches the simulation, which
+the server owns, and it never occurs in the intended four-person configuration, where every
+station has a face in front of it. In the one-human-four-windows configuration the frozen
+windows are the seats nobody is sitting in, and the cue they fail to give is the shout the
+missing human would have given. What it needs is a spike so a window catches up the instant it
+is fronted, and a client tick in a Worker so a hidden station never falls behind on state. The
+owner's ruling: real-time asymmetry is never sacrificed to this; scale back story before that.
 
 **Hosting is deferred.** Because the sim is pure, it can run on a server or in the host's browser
 tab with the other three connecting over WebRTC and a tiny signaling service (Artemis's own model:

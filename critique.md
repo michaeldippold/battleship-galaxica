@@ -218,6 +218,25 @@ the first real playtest finds what the tests did not.
 
 ---
 
+## Owner's responses (2026-09-07)
+
+- **1.1, the lead:** disagreed and re-ruled. Not a timer; an illegible hazard raised by loudness,
+  plus authored triggers. Claude's concern about arithmetic dissolves because there is no number
+  to do arithmetic on; the crew's lever is "was that loud." Recorded in `design.md` §6.
+- **1.2, three nevers:** "never leave" was the owner's own note (the crew never leaves the ship).
+  "Never talk to it" is wrong: hailing is always allowed and the answer evolves. "Never signal" is
+  a guideline; signaling is a warned calculated risk. Recorded in `design.md` §6.
+- **1.6, the mutiny:** it is a seat-swap vote, mechanical, not a story device. Claude's
+  recommendation: keep it decoupled from signaling. It also answers most of 1.7 (seats change
+  hands by rule). Recorded in `design.md` §3.
+- **2.2, the viewscreen:** disagreed, and the owner's version is stronger: stills, subtitles, two
+  or three replies, Zomboid's TV as reference. Claude's "sensor image" worry was about moving
+  faces, which do not exist. Recorded in `design.md` §4.
+- **2.3, throttling:** the owner will not sacrifice real-time asymmetry to it. Claude's reframe:
+  it never touches the sim and never occurs with four humans; in the solo configuration the
+  frozen windows are the empty seats. Spike the catch-up. Recorded in `design.md` §8.
+- **2.8, Discord Activities:** "awesome." On the spike list.
+
 ## 3. The two things to decide before anything else
 
 From both angles, the same two items rise to the top:
