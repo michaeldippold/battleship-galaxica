@@ -199,3 +199,98 @@ questions, and contradictions the taping pass will have to resolve.)*
   can hold if hailing it produces something that is an answer without being a conversation. What
   that something is may be the single best piece of writing in the game, and it should be decided
   deliberately rather than arrived at.
+
+---
+
+## Taping pass, draft 1 (Claude, 2026-09-06, not law)
+
+*(The pile grouped, a spine found, each contradiction given a proposed resolution. Everything here
+is a proposal to argue with. Where a proposal would touch `design.md`, it says so and waits.)*
+
+### The spine, in one paragraph
+
+An exploration ship on the best mission of its life finds an ancient beacon in a region thought
+empty. The beacon is real and wonderful. While the crew is still looking at it, something arrives
+that looks like a planet and is not one. They run. They cannot call home, because whatever it is,
+it comes to what it notices, and a signal is a beacon the way the beacon was. So they go home the
+long way, by jumps, many of them, across a galaxy that turns out not to be empty at all, with the
+thing behind them: slow, patient, and nearly indecipherable. Every stop, for fuel, for help, to
+save someone, to warn someone, is a withdrawal from the lead they have on it. The world is built
+to make them want to stop. The thing is built to make them want to go. The campaign is the
+argument between those two, and what they can never take back is who they led it to.
+
+### The shape in legs (a sketch, not a plot)
+
+- **Act one, Starfleet.** Two or three legs of straight exploration. Make it so. The crew learns
+  the seats. Someone says "captain." The final leg of the act is the beacon: discovery in a paused
+  state, wonder on the viewscreen, real upside on the table. Then the arrival. Then the first
+  fight or flight, and the demonstration (below).
+- **Act two, the road.** Jump after jump. Monster-of-the-week legs, authored: locals, stations,
+  rescues, warnings, trades, anomalies. The thing arrives sometimes, and sometimes does not, and
+  there are stretches where the crew wonders if it lost them. Once per campaign, it does not lose
+  them and it is fast.
+- **Act three, home.** The approach. The trail comes due: places you stopped, people you warned,
+  things you led it to. The ending is either ahead of it or too late.
+
+### The contradictions, with proposed resolutions
+
+1. **Warp versus the signal.** *Proposed:* the travel model is jumps (owner's correction), and the
+   thing follows **attention**, not speed. Two things draw it: broadcasts, and jump signatures.
+   `design.md` §5 already lists "jumping in leaves a signature" as an enemy leak; this makes it a
+   *player* leak too, which is the Captain Sonar symmetry. Consequences that fall out for free: a
+   broadcast is a beacon, which is why calling home is unthinkable; sitting still and dark is the
+   one way to make it lose you, which is why there are stretches where it seems gone; and a stop
+   is both a rest and a risk, which is the whole tension. *Touches `design.md` §5 if adopted.*
+2. **A region thought empty versus not the only thing lured.** *Proposed:* the region is empty
+   **because of it.** That is the Fermi answer the owner named. The beacon's builders are the dead
+   civilization; they found what you found. The others it lures are visitors like you, from the
+   periphery, where the locals live and where some of them know what lives in the dark and some
+   do not. Their record may be a warning you cannot read until it is too late to matter.
+3. **You can hail it and the game answers, versus you never come to an understanding.** *Proposed
+   as a writing brief, not a solution:* hailing it must produce something that is an answer without
+   being a conversation. Candidates, in order of preference: it sends back the last thing you
+   transmitted, later, from closer; it answers with the beacon's own signal; it answers with
+   silence and a sensor event, it turns. Whatever it is, it should be written once, deliberately,
+   and it is the only line in the game that must never be improvised.
+4. **Signal home is possible and the game rules it out.** *Proposed:* the refusal belongs to the
+   **crew**, not the ship or the universe. A scene early in act two where the decision is made,
+   marked on the ship (pillar 5), and never re-opened by the game. Then the initiative system
+   (`design.md` §3) gives it teeth: **the mutiny button's reason to exist is "signal Earth."**
+   Someone aboard, abstracted crew or a named character, wants to call home, and the players can
+   initiate that fight or put it down. The game still never answers "what if we just signal Earth
+   now," because the mutiny's outcome is about the ship, never about Earth.
+5. **The demonstration death.** *Proposed:* **witnessed, not suffered.** At the beacon, another
+   ship, another thing it lured, sits still and dies on DRADIS while you run. The flames are real
+   and Chell lives. The crew learns the rule with no campaign lost to it.
+6. **Science.** *Proposed:* Operations, as ruled. The planet that lies to instruments is the best
+   thing the listening station could be given. If a fifth human wants a seat, Science splits from
+   Operations the way Comms and Damage Control split from theirs. *Touches `design.md` §11 only to
+   add the optional split.*
+7. **Warning people as gameplay.** *Proposed:* a hail, which is a script, which costs time and
+   leaves a flag. Already covered in the batch 2 notes. The game never has to build a warning
+   system; it has to write warnings.
+8. **The too-late ending.** *Proposed:* real, and earned by the trail. The campaign's one number
+   is the **lead**: how far ahead of it you are. Stops spend it, dark running buys it, the
+   once-per-game fast pursuit slashes it. Who sees the lead, and how precisely, is an asymmetry
+   question for the game doc; the story only needs it to exist. A dead Earth is what zero looks
+   like.
+
+### The five universe questions, answered as of this draft
+
+1. **Why one human ship?** An exploration ship that cut itself off. Nobody stranded it.
+2. **What is home?** Earth. Known address. You cannot call ahead, and the address is never spoken
+   on an open channel.
+3. **Why is everyone else alien?** The region is empty because of the thing; humans are visitors
+   who came for the beacon; the locals live at the edges.
+4. **What does the pursuer want?** Nothing sayable. It comes to what it notices.
+5. **What can the crew never take back?** Who they led it to.
+
+### What this draft deliberately leaves open
+
+- What it is. Not "what it wants," which is answered. What it *is* stays unknowable at the level
+  the owner ruled: some knowability, never a handshake.
+- The beacon's payload. Physics, an address, technology, a dead people's record. Any of these can
+  be true and the choice is a story one, not a game one.
+- The ending's variants. Ahead of it is a win; too late is a loss; whether there is a third,
+  something you do with the beacon's knowledge, is the owner's to decide.
+- Every name. The ship, the crew, the dead civilization, the thing. Especially the thing.
