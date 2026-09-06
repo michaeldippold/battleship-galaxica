@@ -201,6 +201,23 @@ corrected it: DRADIS is an interactive, flattened-to-2D map of the space around 
 in every clock state, available to every station, with some, more, or all of its overlays hidden
 per player. The earlier "not a map game" drift vector is rewritten in §9 to match.)*
 
+**The simulation is planar, not just the display (ruled, owner 2026-09-06).** Positions,
+velocities, weapons and sensors live in two dimensions. The reason is usability under pressure,
+not browser limits: in 2D a click is a point, a bearing is one number, and nothing is ever behind
+anything; in 3D every one of those becomes a camera problem while somebody is shouting. The
+physics cost is nearly identical either way, so the savings are entirely in interface, which is
+where they are needed.
+
+**Gravity events are in bounds.** A black hole appearing mid-leg is a point mass added to the sim;
+every ship, torpedo, decoy and wreck curves toward it from that tick, and DRADIS draws the curves
+because that is where things go. The field itself can be rendered (a scope grid that sags toward
+the mass, returns smearing near it, a lensing ripple on arrival) for the cost of a small shader.
+It lands on every station differently, which is pillar 7 for free: Command fights the helm and
+chooses burn or slingshot, Engineering pays the power and reads tidal stress on the diagram,
+Tactical finds every solution bends, Operations gets distorted returns near the well, a place to
+hide or a place nothing can hide from. And it is a leg verb: a collapsing star offers a dive nobody
+else can follow you into.
+
 A 2D map of local space. **Base layer, seen by all:** where we are, the fixed sky of this leg,
 planets, stars, the station we are docked at, the nebula we are hiding in. **Overlays, per
 station:** contacts, bearings, IFF, classification confidence, missile tracks, weapons solutions,
