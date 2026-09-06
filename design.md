@@ -486,7 +486,31 @@ Named now so they can be spotted later.
    negotiation. Could all be running. Not ruled.
 8. **Story.** Separate ideation, owner-led. The game docs assume: one human ship, everyone else is
    alien, a Starfleet-parody frame, a road home with a Shadow behind. The five structural questions
-   the game needs answered are in §6; the owner is sleeping on them.
+   the game needs answered are in §6; `story.md` carries the pile and a first taping-pass draft.
+
+9. **IMPORTANT — What is a leg, spatially? Is a planet a leg?** *(owner, 2026-09-06)* The owner's
+   instinct: a leg is a **local region of space**, scaled so a planet is big but you do not fall
+   into it and die in the physics sim. That makes a leg less a place and more a **scenario that
+   can change**: first visit, a planet and a probe; something destroys the probe while you are
+   there; on a return the probe is still dead, or gone, or there is a surprise new one. Note that
+   this presumes returns exist, which is question 10. It also bears on the planar sim (§4): scale
+   is a design number, chosen for legibility and survivable gravity, not realism.
+
+10. **IMPORTANT — Can players return to a leg or region?** *(owner, 2026-09-06)* A game-mechanism
+    pillar that needs to settle early, because it *is* the whole of "what happens between you find
+    out and you arrive home." Three shapes:
+    - **Return allowed, freeform:** a node map you explore; jumps you have made are logged and you
+      can press a return button to any of them. Freeform exploration.
+    - **No return, a line:** a single authored pass. Voyager's structure, and the simplest to
+      write.
+    - **No return, a tree:** each choice flows downward into branching possibilities; you never
+      go back, but two crews walk different roads.
+    The earlier ruling in §4 (returning to a place is a new leg with the same setting, and places
+    remember you through story flags) describes what a return *is* if returns exist; it does not
+    decide whether they do. Whichever shape wins, the wipe-at-leg-end rule and the flags rule both
+    survive. What changes is authoring cost, the meaning of the lead (the distance between you and
+    the Shadow: a node map has to answer "does it follow you back?"), and whether the campaign is a
+    road or a territory (§9's drift vector wants a road).
 
 ---
 

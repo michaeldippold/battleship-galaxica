@@ -285,6 +285,14 @@ argument between those two, and what they can never take back is who they led it
 4. **What does the pursuer want?** Nothing sayable. It comes to what it notices.
 5. **What can the crew never take back?** Who they led it to.
 
+### Two IMPORTANT game questions the story raised (moved to `design.md` §10, Q9 and Q10)
+
+- Is a planet a leg, or is a leg a local region of space that can change between visits?
+- Can players return to a leg at all? Node map with logged jumps, a line, or a tree. The owner
+  calls this the whole of "what happens between you find out and you arrive home." The draft's act
+  two ("the road") assumed a line or a tree; the batch 1 "they started broadcasting the second you
+  left" beat and the probe example assume returns. The draft does not decide; the game doc will.
+
 ### What this draft deliberately leaves open
 
 - What it is. Not "what it wants," which is answered. What it *is* stays unknowable at the level

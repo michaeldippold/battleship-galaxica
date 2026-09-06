@@ -38,6 +38,14 @@ places remember you through story flags, never through the tactical surface surv
 Pinned by the owner: combat design (see `design.md` §5 for what it must satisfy).
 Sleeping on: the five universe questions in `design.md` §6.
 
+## IMPORTANT open questions (owner-flagged, 2026-09-06)
+
+- [ ] `design.md` §10 Q9: what is a leg spatially; is a planet a leg; a leg as a scenario that can
+      change between visits.
+- [ ] `design.md` §10 Q10: can players return to a leg or region? Node map with logged jumps, a
+      line, or a tree. This is the whole of "between you find out and you arrive home." Settle
+      early; it decides authoring cost and what the lead means.
+
 ## Start of next session
 
 - [ ] Owner reads `design.md` §11 (Stations); they stopped there for the night. Fold in any quibbles.
