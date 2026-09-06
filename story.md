@@ -138,6 +138,17 @@ questions, and contradictions the taping pass will have to resolve.)*
   arrives; or warp is short-range and slow on average while the signal is not; or the danger is
   not speed but *attention*, and a broadcast is a beacon the way the beacon was. The last one
   rhymes with the opening.
+
+  **Owner's correction (2026-09-06):** the "space is small, short warps" line was wrong. Space is
+  massive; jumps are the excuse to condense it on screen so it stays legible. A jump does not mean
+  go home in one hop, it means go home in many. *Claude's note:* that is Galactica's model, not
+  Voyager's. Voyager travels continuously at warp, seventy thousand light years over decades, which
+  is why it meets people constantly; Galactica jumps, discretely, dozens of times, with nothing in
+  between. The jump model is the better fit here: a jump *is* the end of a leg, the moment DRADIS
+  wipes; the Shadow does not chase you across a map, it *arrives*, which is the only interval a
+  slow pursuit needs; and it settles this contradiction toward the attention answer, because if
+  you hop past light trivially, calling home was never about speed. Candidate for the taping pass:
+  **the game's travel model is jumps, and a broadcast is dangerous because it is a beacon.**
 - **"Region thought empty" versus "we are not the only thing it lures."** Both can be true if the
   others are also visitors, but the taping pass should decide whether the region has locals, and
   whether the locals know what lives there.
