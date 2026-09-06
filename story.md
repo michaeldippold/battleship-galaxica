@@ -290,8 +290,42 @@ argument between those two, and what they can never take back is who they led it
 - Is a planet a leg, or is a leg a local region of space that can change between visits?
 - Can players return to a leg at all? Node map with logged jumps, a line, or a tree. The owner
   calls this the whole of "what happens between you find out and you arrive home." The draft's act
-  two ("the road") assumed a line or a tree; the batch 1 "they started broadcasting the second you
-  left" beat and the probe example assume returns. The draft does not decide; the game doc will.
+  two ("the road") assumed a line or a tree; the probe example assumes returns. The draft does not
+  decide; the game doc will. *(Claude first claimed the "they started broadcasting the second you
+  left" beat also assumed a return. **Wrong, per the owner:** if planets are scannable, the wave
+  of broadcasts is something Operations picks up on the way out, or from the next leg, or as the
+  thing turning toward it. See batch 3.)*
+
+---
+
+## Batch 3 — planets are scannable, and you can shoot it
+
+- **Making an evil planet legible means making planets legible, and making planets SCANNABLE**
+  adds a fountain of story-writing options. Scanning is also the only thing that gives you any hint
+  as to how to react to the evil planet.
+- **Combat against the thing must be allowed.** If the game gives you a fancy battle system for
+  aliens, you should be able to *try* it on the evil planet. Outcomes are authored. The owner does
+  not want to hand players a toy and then not let them play with it. Shooting photon torpedoes is
+  fun and exciting.
+
+## Claude's margin notes on batch 3
+
+- **These two plus the hail rule are one principle.** Batch 1 says anything on the map can be
+  hailed, with a standard rejection if nothing is written. Batch 3 says anything can be scanned
+  and anything can be shot. Together: **every verb works on every object; unauthored objects give
+  a standard answer; authored objects give a written one.** Hail an asteroid, get static. Scan it,
+  get rock. Shoot it, get gravel. Hail the thing, get the line that must never be improvised. Scan
+  it, get readings that are wrong. Shoot it, get whatever the story decides a torpedo does to a
+  planet that is not a planet. The system is uniform; the writing is where the difference lives.
+  This is the same shape as Dispatch's callers: one format, spine or filler, the difference is
+  whether someone wrote it. *Candidate rule for `design.md`; parked there as a note until ruled.*
+- **Scanning is Operations' non-combat job**, which answers the batch 1 worry about stations
+  shining outside battle. It also gives the "hides certainty, never objects" rule its content: a
+  scan is how certainty is bought, one reading at a time, and the thing is the object whose
+  readings never resolve.
+- **Shooting the planet is a pillar 7 moment.** The torpedo costs Tactical the magazine and
+  Engineering the power either way; what it costs *narratively* is authored. The first time a crew
+  does it should be written as carefully as the hail.
 
 ### What this draft deliberately leaves open
 

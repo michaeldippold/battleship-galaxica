@@ -326,6 +326,10 @@ Dispatch has a small narrative engine that transfers almost whole:
 - **Combat outcomes as triggers.** "The enemy cruiser survived" is a trigger the way "district
   fell" is in Dispatch.
 - **Scripts can write to the ship diagram.** A story consequence becomes a mark on the hull.
+- **Candidate rule from `story.md` batches 1 and 3, not yet ruled: every verb works on every
+  object.** Anything on DRADIS can be hailed, scanned, or shot. Unauthored objects give a standard
+  answer (static, rock, gravel); authored objects give a written one. One format, the difference is
+  whether someone wrote it, which is Dispatch's spine-and-filler shape applied to the sky.
 
 ### What a campaign is, mechanically (ruled, owner 2026-09-05)
 
