@@ -1,0 +1,147 @@
+# Battleship Galaxica — Story
+
+> **Status: post-it notes, 2026-09-06. Nothing here is law.** The owner is moving fragments in
+> from a separate story thread, in the order they arrive, in roughly their own words. Claude
+> captures; Claude does not rule. Expect the pile to contradict itself; that is how it is being
+> built. A taping pass comes after the pile is complete: group, find the spine, name the
+> contradictions, draft something to argue with. Until then, `design.md` is the only canon and
+> this file defers to it.
+
+---
+
+## Batch 1 — the predatory planet
+
+### The threat
+
+- **The threat is a predatory planet.** Sounds stupid written down; hear it out.
+- Visually it looks like a planet. No big eye, no mouth. The wrongness is in the instruments:
+  sensors pick up different things; biological readings that raise more questions than they
+  answer; size readings that do not make sense, just *wrong*.
+- It generates, or coincides with, **unpredictable anomalies** that can have bad consequences
+  (planetary bay was the example) and that also change rules in ways you do not expect: physics
+  rules, or anything really. You are not meant to know whether the anomalies come *from* the
+  thing, or simply happen *because it is there*, or something else. They observably coincide, and
+  that is observably bad.
+- This promotes science and the other stations to real players who get to shine outside battle.
+  Comms too, because why not try to hail it? **The game should have an answer if you try.**
+- It bears toward you. If you sit there and let it catch you, you die. Nobody will do that, but it
+  has to be *possible*, and the game has to prove it once, the way Portal proves the flames are real
+  by letting Chell walk into them. Taking real-time action is not optional and the game must
+  demonstrate that.
+- It follows you, but rarely if ever at a breakneck pace. You should have time to stop, and there
+  should be stretches where you almost wonder if it lost you. A rapid pursuit is saved for a
+  once-per-game major story beat.
+- It is the **Fermi paradox apex predator**, nearly indecipherable. We allow some knowability, to
+  the level the story demands, but you never open a chat with it, come to an understanding, and
+  shake hands. Consequences are real.
+- We found a beacon; we are not the only thing it lures.
+
+### The opening
+
+- The first few missions are straight Starfleet. *Make it so.* Players should be calling the
+  Command player "captain," and someone should have said "make it so."
+- **The inciting incident is the coolest-sounding mission ever**, paced as we see fit: an ancient
+  beacon found in deep space, unknown technology, a region thought empty. Some kind of alien
+  golden record. Candidate upsides, all on the table: equations that answer fundamental physics
+  questions; their home address; technology you can take apart and use (depends on how the beacon
+  functions); a dead high-tech civilization, Forerunner-like. First contact is not off the table.
+  They need you.
+- And the answer is: it is what it says on the tin. But once you have had a minute to look at it,
+  **the thing appears.** Gravity waves. Danger. Close enough to cause problems, distant enough that
+  you plausibly do not explode. Fiction's usual lie applies: space is pretty small, actually. You
+  can go places. Warp may exist but only over very short distances, for made-up reasons.
+
+### Signaling home
+
+- The game must spell out in no uncertain terms that you **can** signal home, and that if you do,
+  it may very well lead the thing to where Earth is, which could be planetary extinction. So in
+  some fashion the game mechanically rules it out for you. It is very unlikely the owner ever
+  wants players to get an answer to "what if we just signal Earth now."
+- Aside, flagged by the owner as unresolved: if the ship can warp, it can go faster than the
+  signal, right?
+- The game has turned into a **cosmic-horror run home.**
+
+### Stopping, and warning people
+
+- The slow pursuit gives you time to stop and do fun space things, and also to warn people. You
+  warn them not to broadcast. They often take it seriously. On occasion they start a massive wave
+  of broadcasts the second you leave, which is a "time to leave" situation. *Example beat, not
+  law.*
+- **You must materially benefit from stopping places**, and sometimes if not mostly benefit in
+  story terms. Catastrophic failure is not the main mode of play. We *want* people to stop, just
+  as we *want* them to feel the thing breathing down their neck enough to get moving.
+
+### Legibility aside (a game rule candidate, not story)
+
+- To make an evil planet legible on the map, planets themselves have to be legible. The owner
+  still wants the thing on the battlemap. Proposal: **you can hail any planet, asteroid, alien
+  ship, space station, or whatever on the map**, and get a standard rejection message if nothing
+  is written for it. Gives Comms a reason to be actively working.
+
+---
+
+## Claude's margin notes on batch 1
+
+*(Not rulings. Three kinds: collisions with `design.md`, candidate answers to the five universe
+questions, and contradictions the taping pass will have to resolve.)*
+
+### Collisions with the game doc
+
+- **"Science" is not a station.** In `design.md` §11 sensors live in Operations, alongside
+  comms. The beacon and the planet's readings will land on the Operations seat, which the owner's
+  note already loads with the hail. Either that is fine (Operations is the listening station, and
+  a planet that lies to instruments is the best possible thing to give it), or Science is a new
+  optional split the way Comms and Damage Control are. Not a contradiction, but the station names
+  should stay consistent.
+- **"Talking is a real exit from combat" has one exception now.** §5 rules that a plea can work
+  and enemy willingness is scripted. The Shadow is the enemy for whom the answer is always
+  authored and never a handshake. That is compatible (willingness is scripted per faction, and its
+  script says no) but it should be written as the explicit exception, and "the game should have an
+  answer if you hail it" fits exactly.
+- **"The game mechanically rules out signaling home" versus "a refusal always says why."** The
+  cleanest fit with the decision primitive is a decision that is *visible and refused with an
+  authored reason*, not a button that is missing. Dispatch's rule was that every refusal names its
+  cause. Here the cause is the whole premise, so the refusal is a story beat, possibly more than
+  one. Worth deciding whether it is refused by the ship (a lockout, a dead transmitter), by the
+  crew (a scene where the decision is made and marked on the ship), or by the universe (the
+  signal would not arrive in time to matter).
+- **The demonstration death.** §2 pillar 5 says stakes are lives that stay spent, and §9 says
+  catastrophic failure is not the main mode. Letting the crew sit still and die proves the threat
+  but ends the campaign. Portal's flames are survivable by design; the demonstration may want to be
+  *witnessed* rather than suffered: another ship, another lure, caught while you watch on DRADIS.
+  Open.
+- **"Planets on the battlemap."** Already true: §4 puts planets and stars in the DRADIS base layer
+  everyone sees. The predator being a planet is why the base layer matters: it is the one thing on
+  the scope that everyone can see and nobody can read.
+
+### Candidate answers to the five universe questions (`design.md` §6)
+
+1. **Why one human ship?** A Starfleet-style exploration ship, far out on the best mission of its
+   life, that cut *itself* off. Nobody stranded it; it cannot call home without killing home.
+2. **What is home, and does the crew know where it is?** Earth, known address, and you cannot call
+   ahead. A road home with a direction and a distance readout, and a rule that the destination
+   must never be spoken aloud.
+3. **Why is everyone else alien?** A region thought empty that is not. Partial answer; the beacon
+   implies at least one civilization that was here and is gone.
+4. **What does the pursuer want?** Nothing sayable. It hunts. The beacon is a lure and you are not
+   the only thing it lured. The Shadow's leverage is not a demand, it is proximity.
+5. **What can the crew never take back?** Candidate, and a strong one: **your trail.** Every stop
+   risks leading it to whoever helped you, and every warning risks a wave of broadcasts you will
+   not be there to see. The DS9 answer might be that the campaign's unforgivable choices are the
+   ones about who you led it to.
+
+### Contradictions to resolve in the taping pass
+
+- **Warp versus the signal.** If the ship outruns light, signaling home is less dangerous than the
+  premise needs, and the "space is small" convenience cuts the other way. Candidates: the signal
+  is not what it follows, *you* are, so calling home is dangerous because you are the thing that
+  arrives; or warp is short-range and slow on average while the signal is not; or the danger is
+  not speed but *attention*, and a broadcast is a beacon the way the beacon was. The last one
+  rhymes with the opening.
+- **"Region thought empty" versus "we are not the only thing it lures."** Both can be true if the
+  others are also visitors, but the taping pass should decide whether the region has locals, and
+  whether the locals know what lives there.
+- **"You can hail it and the game answers" versus "you never come to an understanding."** Both
+  can hold if hailing it produces something that is an answer without being a conversation. What
+  that something is may be the single best piece of writing in the game, and it should be decided
+  deliberately rather than arrived at.
