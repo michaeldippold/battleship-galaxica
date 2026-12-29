@@ -60,12 +60,18 @@ and die, proven once; the five structural answers, the last of which is "who the
 Combat design, by the owner. `design.md` §5 lists what it must satisfy and what the story now
 tells it.
 
+**Ideas waiting for a ruling:** what the prototypes of 2026-12-28 suggested about flat space, typed
+movement, and aimed torpedoes (end of `design.md` §5).
+
 ## Open questions (`design.md` §10 and §6)
 
 - [ ] Q5 **Campaign persistence**: one crew per campaign, drop-in at a seat, or both; how many
       scenes a session is.
 - [ ] Q7 **Which clock state is diplomacy**: paused with a fuse, paused, or running.
 - [ ] Braid detail: are authored scenes bridge nodes every path crosses, or placed on some paths?
+- [ ] **The main screen** (`design.md` §4, the viewscreen; idea of 2026-12-28): station screens with
+      their own views, a main screen the captain controls, and a "send to main screen" button.
+      Who may send, whether the captain approves it, and which views each station gets.
 - [ ] A third ending, and every name.
 
 ## Next conversations, in the order they unblock each other

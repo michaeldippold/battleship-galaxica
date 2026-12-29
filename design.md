@@ -221,6 +221,24 @@ But not every decision goes on it: audience is a dial (§3), and a scene can kee
 one station's console and put only the alien's face on the viewscreen. Putting something on it
 is still an action with an owner and a cost (pillar 7).
 
+**Every station has a screen; one of them is the main screen (owner, 2026-12-28; an idea to keep,
+not ruled).** The model is the 3D view in the prototype at `C:/Users/micha/Dev/void-hunt`: a
+read-only picture drawn from the same simulation, with buttons that switch what it shows (Auto,
+Our ship, Torpedo, Contact). What the owner wants to carry over:
+
+- Each station has its own screen with its own view buttons, and the choices perhaps differ by
+  station.
+- A station can instead leave its screen on the main screen, which the captain's seat controls for
+  everyone.
+- Perhaps each station has a "send to main screen" button on its panel.
+
+It takes no orders and only shows what is already happening. The owner singled out the camera that
+rides behind a torpedo on Auto. *To settle later:* this gives stations private views, where the
+ruling above says the viewscreen is the same on every station's screen. The likely fit is that the
+ruling now describes the main screen only. It also reopens "stills, no animation" for scenes in
+space; hails and story beats can stay as ruled. The name is open too (Star Trek says "main
+viewer").
+
 ### DRADIS (outward, always present)
 
 *(Re-ruled 2026-09-05. This was first written as "the battlemap," a combat-only surface. The owner
@@ -343,6 +361,38 @@ arrives on the scope inside the scene as a planet-sized object and can be scanne
 shot, with authored answers that evolve (§4, §6); a torpedo fired at it is a scan by other means;
 ordinary aliens vary in scale by faction, swarms of leaky little ships or one silent battleship
 (§6); ship destruction restarts the scene (§6), so a lost fight costs a scene, not a campaign.
+
+### What the prototypes suggested (2026-12-28; ideas, not ruled)
+
+Three throwaway browser demos, one player each, no code carried into this repository:
+`C:/Users/micha/Dev/void-demo` (order a ship about by clicking in 3D), `void-helm` (move it only by
+typing), and `void-hunt` (a flat map, a moving enemy, typed torpedoes, a 3D viewscreen). Nothing
+here changes a ruling above. None of it has been tried with more than one person.
+
+- **Flat space held up in play.** The hunt was first built with height, and aiming at a moving ship
+  through a tilt as well as a bearing was too much; the owner also found the tilt hard to read on a
+  flat map. Without height a shot is two numbers. This agrees with the planar ruling (§4). The 3D
+  viewscreen lost nothing by it. Height stays in the demo as a harder setting.
+- **No ordering ships about by clicking in space.** The owner's view after trying it: a bad idea for
+  any version of the game, because friction is the point. Typing an order well, in near real time,
+  is a skill.
+- **Typed movement, with both modes kept.** *Go to a place* (coordinates) gets the ship there but
+  does not settle which way it faces. *Steer* (a compass heading and a speed) sets the facing,
+  including turning on the spot. The owner used both and liked having both. It is also good if the
+  navigator cannot see the enemy until another station does something.
+- **Torpedoes are aimed, not clicked.** Type a bearing and a wake distance. The torpedo runs blind
+  along the bearing, then wakes and chases the first thing it sees. Aim where the target is going to
+  be. Wake it too early and the target has time to drop a decoy. The tubes only face forward, so
+  steering matters. A preview on the map shows the typed shot, with a dot every two seconds to
+  compare against the target's own dots.
+
+  Measured in the flat demo by a script, 60 shots each: aimed straight at the target, 29 hit; half
+  the lead needed, 52; about the right lead, 60; the right lead but woken early, 37 (the rest lost to
+  decoys). Aiming while the target was still turning, 46. A script reads the map better than a
+  person, so these compare the ways of aiming; they do not say how hard it is.
+
+*Not yet known:* whether two numbers feels tense or only busy; how it plays when the enemy shoots
+back; how the jobs split between stations.
 
 ---
 
